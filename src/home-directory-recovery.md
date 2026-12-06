@@ -72,6 +72,7 @@ Do not blindly overwrite `overwrite-differing` entries. Cross-reference each dif
   ```
 - **Predates the wipe or grew:** Legitimately newer on disk (browser profiles, mail caches, SQLite histories, recent user config edits). Keep the disk copy.
 - **Metadata-only differences:** Usually bundled assets re-extracted on app restart with identical bytes and newer timestamps. Safe to leave untouched.
+- **Coupled SQLite WAL triplets (`.sqlite`, `-wal`, `-shm`) and updater DBs:** Treat a SQLite database and its `-wal`/`-shm` sidecars as an atomic unit. An `--only-missing` pass can restore a missing `-wal`/`-shm` from the oracle next to a *different* `.sqlite` already on disk, causing the app (for example 1Password) to report database corruption. Quit the app and restore all three files together via `--target`, passing a fresh `--state-file` if `-wal`/`-shm` were already recorded in the first run's checkpoint. Likewise, do not dismiss a shrunk updater database (such as `Discord/installer.db`) as harmless cache — a reset updater DB can trigger `InconsistentInstallerState` crashes on launch.
 
 ### 5. Repair Windows artifacts that file-level restore cannot fix
 
