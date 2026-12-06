@@ -57,3 +57,8 @@ Use one meaningful fixture to establish correctness, then expand when an unresol
 Document assumptions next to the behavior they affect. For example, an initial same-volume move implementation should say that cross-volume transfers need a separate integrity and recovery design.
 
 See [repository hygiene](repository-hygiene.md) for build output and scratch ownership, and [the glossary](glossary.md) for the distinction between a goal, a plan and an approval.
+
+## Notable Rust domain-safety crates
+
+- [helsing-ai/sguaba](https://github.com/helsing-ai/sguaba) — Hard-to-misuse rigid-body transforms ("spatial math") that encode coordinate frames in the Rust type system so mismatched frame math fails at compile time.
+- [Reactive signals in Rust](reactive-signals.md) — Fine-grained signals (`flourish` / `flourish-unsend`) for reactive UI and resource state graphs.
