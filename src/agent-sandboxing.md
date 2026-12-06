@@ -41,6 +41,7 @@ For the strongest local isolation with fast startup and snapshot/fork ergonomics
 | [strands-agents/box](https://github.com/strands-agents/box) | Rust | OS isolation with default-deny policies and credential injection that keeps secrets outside the agent process (macOS Apple silicon and Linux). |
 | [pydantic/monty](https://github.com/pydantic/monty) | Rust | Secure Python execution sandbox written in Rust for AI-generated code. |
 | [jamesstringer90/appsandbox](https://github.com/jamesstringer90/appsandbox) | C | Create full sandboxed virtual machines for development or computer-use models. |
+| [trycua/cua](https://github.com/trycua/cua) | Python / Swift | Open-source cross-OS sandboxes, drivers, and benchmarks for computer-use agents. |
 | [opensandbox-group/OpenSandbox](https://github.com/opensandbox-group/OpenSandbox) | Go | Extensible sandbox runtime for AI agents. |
 | [justinGrosvenor/nether](https://github.com/justinGrosvenor/nether) | Zig | Linux microVMs that snapshot warm and fork in ~10 ms like processes. |
 
