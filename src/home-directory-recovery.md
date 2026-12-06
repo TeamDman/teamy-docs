@@ -20,6 +20,8 @@ Three PowerShell behaviors combined to turn this into a profile wipe:
 
 One silver lining: PowerShell 7's `Remove-Item` unlinked directory junctions and symlinks (such as `%USERPROFILE%\.agents`) without traversing into their targets, so linked repositories on other drives remained intact.
 
+The full structured transcripts from both Antigravity and OpenCode (including the prompt file, delegation steps, stdout log, and the exact `Remove-Item` tool call) are archived in the [user-home-deleted-evidence gist](https://gist.github.com/TeamDman/540aa136ca67fecbfa23646263cf4d6d).
+
 ## Why a single monolithic restore failed
 
 Attempting one bulk Backblaze restore of the entire user profile crashed the restore client (`0xc0000409`) inside huge, high-churn cache trees (such as `AppData\Local\uv\cache`), leaving roughly 190 GB of temporary staging state on disk. Splitting the restore into bounded offline downloads and reconciling them with `teamy-mover` solved both stability and safety.
