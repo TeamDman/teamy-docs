@@ -97,7 +97,8 @@ Even after files are back on disk, three Windows mechanisms need explicit repair
 ## Preventive safeguards
 
 1. **Use `teamy-mover` instead of ad hoc PowerShell scripts** for multi-file copies, restores, and deletions. `teamy-mover delete` defaults to the Recycle Bin, refuses protected roots (drive roots, `%USERPROFILE%`, `C:\Windows`), and never traverses symlinks or junctions.
-2. **If PowerShell is unavoidable:**
+2. **Run [`teamy-speedbump`](teamy-speedbump.md) as a last-line runaway brake** on `%USERPROFILE%` (hidden 10,000-file `!000-speedbump` canary ramp + auto-starting Windows ETW service that suspends runaway process trees and alerts via Windows Notification Center).
+3. **If PowerShell is unavoidable:**
    - Pass `-LiteralPath` with **single-quoted string literals** (`'...'`) instead of variables, double-quoted interpolation, or loops around destructive commands.
    - Never assign to PowerShell automatic or read-only variables (`$home`, `$pwd`, `$pid`).
    - Separate temporary directory creation from cleanup into distinct steps: print and inspect the canonical absolute path first, then clean it up using that exact single-quoted literal path.
@@ -111,4 +112,4 @@ Skills and prose guidelines help, but preventing a repeat requires enforced isol
 3. **Run autonomous loops in Podman / Docker containers:** Mount only the active workspace read-write so everything else stays ephemeral inside the container, using GPU passthrough where needed for video rendering and storytelling workloads.
 4. **Evaluate Rust microVM sandboxes:** Track Rust-first local VM isolation tools such as `smol-machines/smolvm`, `zerobootdev/zeroboot`, `strands-agents/box`, and `gVisor` for fast, branchable agent environments.
 
-For the full comparison of hooks, Windows user isolation, Podman containers, and Rust microVMs, see [Sandbox and isolate coding agents](agent-sandboxing.md).
+For the full comparison of hooks, [`teamy-speedbump`](teamy-speedbump.md), Windows user isolation, Podman containers, and Rust microVMs, see [Sandbox and isolate coding agents](agent-sandboxing.md).

@@ -20,6 +20,7 @@ Running agent subprocesses under the interactive user's full Windows token gives
 - **Dedicated low-privilege sandbox user / restricted token:** Run agent shell commands under a dedicated Windows sandbox user (or restricted token / AppContainer SID, as used by Codex's Windows sandbox and Antigravity's built-in terminal sandbox) whose NTFS write ACLs are granted **only** to the active workspace and a dedicated scratch temp directory — never to `%USERPROFILE%`.
 - **Copy-on-write Windows sandboxing:** [sandboxie-plus/Sandboxie](https://github.com/sandboxie-plus/Sandboxie) (C++) isolates Windows processes behind a copy-on-write filesystem and registry layer without full VM overhead, letting processes appear to write freely while keeping the real host profile untouched.
 - **Built-in terminal sandboxes:** Keep the harness's built-in terminal sandbox enabled by default and reserve unsandboxed execution strictly for narrow commands that genuinely require host network, credentials, or port binding.
+- **Runaway-delete tripwire ([`teamy-speedbump`](teamy-speedbump.md)):** Place an alphabetically-first hidden 10,000-file canary ramp (`!000-speedbump`) inside `%USERPROFILE%` monitored by an auto-starting Windows ETW service (`Microsoft-Windows-Kernel-File`) that freezes (`NtSuspendProcess`) any runaway process tree mid-sweep and pops a clickable Windows Notification Center alert.
 
 ## Layer 3: Containers with scoped volume mounts (Podman / Docker)
 
@@ -47,7 +48,7 @@ For the strongest local isolation with fast startup and snapshot/fork ergonomics
 
 ## Practical adoption order on Windows
 
-1. **Immediate (today):** Keep Antigravity's terminal sandbox on, enforce `teamy-mover` via skills, and add pre-tool hooks in Antigravity and OpenCode to reject recursive PowerShell deletes and `$home` assignments.
+1. **Immediate (today):** Keep Antigravity's terminal sandbox on, run [`teamy-speedbump`](teamy-speedbump.md) on `%USERPROFILE%`, enforce `teamy-mover` via skills, and add pre-tool hooks in Antigravity and OpenCode to reject recursive PowerShell deletes and `$home` assignments.
 2. **Short term:** Run untrusted or autonomous coding loops (including OpenCode delegations) inside **Podman** containers with only the target repo mounted read-write (and GPU passthrough enabled for rendering projects).
 3. **Medium term:** Evaluate **Rust microVMs** (`smolvm`, `zeroboot`) and **Windows dedicated-user / Sandboxie** isolation for native Windows builds (MSVC / Win32 / `eframe` GUI testing) that cannot run inside Linux containers.
 
