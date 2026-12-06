@@ -62,6 +62,7 @@
     - [Find source before downloading](source-lookup.md)
     - [Read takeout and GDPR archives](takeout-archives.md)
     - [Plan file movement](moving-files.md)
+      - [Recover from an accidental home-directory wipe](home-directory-recovery.md)
     - [Windows path length](windows-paths.md)
     - [Repository hygiene and scratch](repository-hygiene.md)
   - [Plan an owned email CLI](email-planning.md)
