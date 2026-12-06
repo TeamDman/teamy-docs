@@ -5,6 +5,7 @@ Compare image-generation references by output contract, architecture, weight ter
 | Need | Reference | Evidence and limits |
 | --- | --- | --- |
 | Evaluate direct pixel-space generation and reuse its prior for depth/restoration | [Iris-3B](#iris-3b) | No-VAE diffusion transformer; separate downstream fine-tunes. Apache-2.0 code and weights; Python/PyTorch reference, source inspection only. |
+| Generate or trace visual inputs into structured SVG vector output | [Unlimited-SVG](#unlimited-svg) | Image/visual-to-SVG projection framework; upstream link only, not yet source-audited or run locally. |
 
 ## Iris-3B
 
@@ -15,6 +16,11 @@ The [README](https://github.com/speridlabs/iris-3b/blob/cee0c130a62a9c288ad8918f
 The [manifest](https://github.com/speridlabs/iris-3b/blob/cee0c130a62a9c288ad8918f1f7cdf23cc228d69/pyproject.toml) requires Python 3.11+, PyTorch 2.7.1+ and Transformers 4.57+. [Sampling code](https://github.com/speridlabs/iris-3b/blob/cee0c130a62a9c288ad8918f1f7cdf23cc228d69/scripts/sample.py) selects CUDA when available, otherwise CPU, and keeps base weights FP32 with CUDA bf16 autocast. That fallback is source behavior, not a validated CPU performance claim. The documented Gradio demo holds all three models at roughly 45 GB GPU memory, or roughly 20 GB peak with CPU offloading; those figures describe that demo, not a universal minimum. Base/depth/restoration downloads are approximately 12 GB each; Turbo is approximately 6 GB. No local device fit or inference was tested.
 
 Upstream explicitly assigns Apache-2.0 to both repository code and published [weights](https://huggingface.co/speridlabs/iris-3b), rather than a separate restrictive weight license; retain [LICENSE](https://github.com/speridlabs/iris-3b/blob/cee0c130a62a9c288ad8918f1f7cdf23cc228d69/LICENSE) and [NOTICE](https://github.com/speridlabs/iris-3b/blob/cee0c130a62a9c288ad8918f1f7cdf23cc228d69/NOTICE). Third-party dependencies keep their own terms. Status: source-reviewed candidate; no model execution, dependency installation or weight download.
+
+## Unlimited-SVG
+
+Evaluate [baidu/Unlimited-SVG](https://github.com/baidu/Unlimited-SVG) ([project page](https://unlimited-svg.github.io/)) when projecting visual scenes or raster imagery into editable SVG vector representations ("SVG-Anything"). Status: tracked candidate; code, license, weight terms, and local inference fit have not yet been reviewed or tested.
+
 ## Turn a candidate into an implementation
 
 Follow [model adoption](model-adoption.md) before exposing generation through our tools. Record code and weight revisions, preprocessing, sampling settings and output limits. Qualify a small fixed workload for correctness and memory fit, then measure speed on the same device and settings. A model-size label or upstream sample does not establish our latency, quality or safety requirements. [Porting Python ML to Rust](python-ml-to-rust.md) is a separate implementation step after the reference contract is understood.
