@@ -100,3 +100,14 @@ Even after files are back on disk, three Windows mechanisms need explicit repair
    - Pass `-LiteralPath` with **single-quoted string literals** (`'...'`) instead of variables, double-quoted interpolation, or loops around destructive commands.
    - Never assign to PowerShell automatic or read-only variables (`$home`, `$pwd`, `$pid`).
    - Separate temporary directory creation from cleanup into distinct steps: print and inspect the canonical absolute path first, then clean it up using that exact single-quoted literal path.
+
+## Recommended next steps
+
+Skills and prose guidelines help, but preventing a repeat requires enforced isolation layers:
+
+1. **Install pre-tool hooks in OpenCode and Antigravity:** Block high-risk shell patterns (`Remove-Item -Recurse`, `$home` assignments, unquoted variable paths in destructive commands) deterministically before execution, and require `teamy-mover` for multi-file operations.
+2. **Adopt OS-level Windows sandboxing:** Keep Antigravity's terminal sandbox enabled and avoid running delegated tools (like `opencode run --auto`) directly under the full interactive Windows user token without filesystem write boundaries (dedicated sandbox user / restricted token or copy-on-write sandboxing).
+3. **Run autonomous loops in Podman / Docker containers:** Mount only the active workspace read-write so everything else stays ephemeral inside the container, using GPU passthrough where needed for video rendering and storytelling workloads.
+4. **Evaluate Rust microVM sandboxes:** Track Rust-first local VM isolation tools such as `smol-machines/smolvm`, `zerobootdev/zeroboot`, `strands-agents/box`, and `gVisor` for fast, branchable agent environments.
+
+For the full comparison of hooks, Windows user isolation, Podman containers, and Rust microVMs, see [Sandbox and isolate coding agents](agent-sandboxing.md).

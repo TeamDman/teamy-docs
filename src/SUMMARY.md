@@ -73,6 +73,7 @@
     - [Find an authored Stack Overflow answer](stackoverflow-prior-art.md)
   - [Review plans and retain decisions](plan-records.md)
   - [Evaluate agent harnesses and memory](agent-harnesses.md)
+    - [Sandbox and isolate coding agents](agent-sandboxing.md)
     - [Locate work across execution environments](execution-environments.md)
     - [ChatGPT Desktop, Dot, and Codex in VS Code](chatgpt-desktop-and-codex.md)
   - [Keep a migration aligned and fast](migration-workflows.md)
