@@ -87,6 +87,7 @@
   - [Formal methods and language implementation](formal-methods.md)
     - [Explore relationships with Prolog](logic-programming.md)
     - [Bend CLI and Windows GPU references](bend-references.md)
+  - [Reverse engineering](reverse-engineering.md)
 - [Playing games](playing-games.md)
   - [Automate a Minecraft development client](minecraft-client-automation.md)
 - [Shared glossary](glossary.md)
