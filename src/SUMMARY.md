@@ -78,6 +78,7 @@
     - [ChatGPT Desktop, Dot, and Codex in VS Code](chatgpt-desktop-and-codex.md)
   - [Keep a migration aligned and fast](migration-workflows.md)
   - [Explore Rust interactively](interactive-rust.md)
+  - [Reactive signals in Rust](reactive-signals.md)
   - [Render text with Liquid templates](liquid-templates.md)
   - [Find possible actions from typed capabilities](decision-planning.md)
     - [Delegate only the authority an action needs](delegated-authority.md)
