@@ -75,4 +75,4 @@ Authentication identifies a caller. Approval authorizes a particular action. An 
 
 See [writing programs](writing-programs.md) for an inert plan example and [repository hygiene](repository-hygiene.md) for previewing cleanup.
 
-Concrete local prototype surfaces appear in [mover planning](writing-programs.md#generate-a-plan-with-the-local-mover-prototype) and [source lookup](source-lookup.md#local-locator-prototype). Keep their implemented capabilities distinct from the hypothetical full interface above.
+Concrete local CLI surfaces appear in [mover planning](writing-programs.md#generate-a-plan-with-the-local-mover-prototype) and [source lookup](source-lookup.md#installed-locator-workflow). Keep their implemented capabilities distinct from the hypothetical full interface above.
