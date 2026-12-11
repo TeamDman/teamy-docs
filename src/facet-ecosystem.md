@@ -2,7 +2,7 @@
 
 Use this page to plan a compatible dependency update. The behavioral guides cover [argument parsing](cli-parsing.md), [cancellation](cancellation.md) and [logging](logging.md).
 
-**Release snapshot, 26 November 2026.** Registry publication, manifest pins, resolved lockfiles and passing consumer tests each establish a different stage of adoption. The 7 November observations below retain their original scope.
+**Release snapshot, 11 December 2026.** Registry publication, manifest pins, resolved lockfiles and passing consumer tests each establish a different stage of adoption. The 26 November and 7 November observations below retain their original scope.
 
 ## Understand the dependency layers
 
@@ -29,10 +29,12 @@ All 18 package versions in the table are available on crates.io and passed Cargo
 | `teamy-facet-format`, `teamy-facet-value` | `0.50.0-rc.12` |
 | `teamy-facet-json`, `teamy-facet-csv` | `0.50.0-rc.13` |
 | `teamy-facet-xml`, `teamy-facet-xml-node` | `0.50.0-rc.10` |
-| `teamy-figue` | `6.0.0-rc.9` |
+| `teamy-figue` | `6.0.0-rc.10` |
 | `teamy-figue-attrs` | `6.0.0-rc.7` |
 
-The downloaded archives record clean working trees at the published release commits. [Facet `f570b6e`](https://github.com/TeamDman/facet/tree/f570b6e2eefe888b870242836ea40c13e08d5a5f), [Facet Format `1f4ea72`](https://github.com/TeamDman/facet-format/tree/1f4ea72eb05e178a8e80b3232022cf9f13f693a2), [Figue `080d354`](https://github.com/TeamDman/figue/tree/080d35448b8a5e0af3e2d0052f802b9f289760e5).
+The published archives record clean working trees at their release commits: [Facet `f570b6e`](https://github.com/TeamDman/facet/tree/f570b6e2eefe888b870242836ea40c13e08d5a5f), [Facet Format `1f4ea72`](https://github.com/TeamDman/facet-format/tree/1f4ea72eb05e178a8e80b3232022cf9f13f693a2), and [Figue `a310c4e`](https://github.com/TeamDman/figue/tree/a310c4ee6bfc49e2760710e3db36cf83e4e69bb5) (`teamy-figue-v6.0.0-rc.10`; `teamy-figue-attrs 6.0.0-rc.7` remains at [`080d354`](https://github.com/TeamDman/figue/tree/080d35448b8a5e0af3e2d0052f802b9f289760e5)).
+
+`teamy-figue 6.0.0-rc.10` adds runtime top-level subcommand mounting (`Schema::mount_top_level` and `Driver::run_with`) on top of the unchanged Jiff 1 Facet, Facet Format and `teamy-figue-attrs` releases. Its source checkout passed `cargo clippy --all-targets`, `cargo test --all-features -- --test-threads=1` (including the `runtime_mounts` integration tests), and `cargo package --locked` against the published crates.io dependencies.
 
 Enable the `jiff` feature on `teamy-facet` for Jiff 1.x reflection of `Timestamp`, `ZonedDateTime`, `civil::DateTime`, `civil::Date` and `civil::Time`. It replaces the Jiff 0.2 feature. The release tests used Jiff `1.0.3` and verified that the JSON decoder reads RFC 3339 timestamps with UTC and numeric offsets and preserves nanosecond precision. [Jiff type support](https://github.com/TeamDman/facet/blob/f570b6e2eefe888b870242836ea40c13e08d5a5f/docs/content/guide/type-support.md) · [JSON tests](https://github.com/TeamDman/facet-format/blob/1f4ea72eb05e178a8e80b3232022cf9f13f693a2/facet-json/tests/jiff_roundtrip.rs).
 
@@ -47,16 +49,16 @@ Resolve the updated companion crates together and check that the application use
 
 ## Consumer adoption
 
-`teamy-cancellation 0.8.4` moves its optional reflection and CLI integration to Facet `0.50.0-rc.11` and Figue `6.0.0-rc.9`. The release passed strict Clippy and 90 all-feature tests on its pinned Rust 1.96 toolchain. [Crates.io](https://crates.io/crates/teamy-cancellation/0.8.4) · [Release source](https://github.com/TeamDman/teamy-cancellation/tree/0a71a7ba79929740197803c276e802efa340b74b).
+`teamy-cancellation 0.8.4` moves its optional reflection and CLI integration to Facet `0.50.0-rc.11` and Figue `6.0.0-rc.9`. The release passed strict Clippy and 90 all-feature tests on its pinned Rust 1.96 toolchain. Consumers that do not enable `teamy-cancellation/figue` can adopt `teamy-figue 6.0.0-rc.10` without updating cancellation; consumers enabling that feature still need a compatible cancellation bump first. [Crates.io](https://crates.io/crates/teamy-cancellation/0.8.4) · [Release source](https://github.com/TeamDman/teamy-cancellation/tree/0a71a7ba79929740197803c276e802efa340b74b).
 
 `teamy-tracing 0.3.1` uses Facet `0.50.0-rc.11`, Format `0.50.0-rc.12` and JSON `0.50.0-rc.13`. Its Windows maintainer checks passed, and the registry checksum matched the verified archive. [Crates.io](https://crates.io/crates/teamy-tracing/0.3.1) · [Release source](https://github.com/TeamDman/teamy-tracing/tree/0e8b3b11d4fee4f26fec77154a458cc368dee2b5).
 
-The Rust CLI template and the local Cloud Terrastodon cutover resolve the updated packages from crates.io. Both locked Windows all-feature graphs contain one version of each Teamy Facet and Figue package, use Jiff `1.0.3`, and contain no Chrono.
+Cloud Terrastodon (`revamp/shell-operation-authorization`) and the Rust CLI template (observed 26 November on `teamy-figue 6.0.0-rc.9`) resolve the published packages from crates.io without local patches. Both locked Windows graphs contain one version of each Teamy Facet and Figue package, use Jiff `1.0.3`, and contain no Chrono.
 
 | Consumer | Local verification |
 | --- | --- |
-| Cloud Terrastodon | Nightly formatting, the locked offline workspace check with all features and targets, 22 focused tests, and `account login --help` from a fresh build passed. The workspace check emitted existing unused dependency warnings. |
-| Rust CLI template | The locked check with all features and targets and all 11 library tests passed on Rust 1.96. A `--version` smoke test displayed the local timestamp and UTC offset. [Cutover commit](https://github.com/TeamDman/teamy-rust-cli/commit/3ffcb31011a15ab36ae6c1c215ba6bd0e2e53168). |
+| Cloud Terrastodon (`teamy-figue 6.0.0-rc.10`) | [`a39b3551`](https://github.com/AAFC-Cloud/Cloud-Terrastodon/commit/a39b35515ebf06251aa5d06c2b3ad91a058577d8) drops temporary sibling path and `[patch.crates-io]` overrides. Locked offline `cargo check --workspace --exclude cloud-terrastodon-group-management --all-targets` and all 40 offline `cloud_terrastodon_app` library tests passed against crates.io (the excluded `examples/group-management` crate has unrelated compile errors; existing unused dependency warnings remain). |
+| Rust CLI template (`teamy-figue 6.0.0-rc.9`, 26 November) | The locked check with all features and targets and all 11 library tests passed on Rust 1.96. A `--version` smoke test displayed the local timestamp and UTC offset. [Cutover commit](https://github.com/TeamDman/teamy-rust-cli/commit/3ffcb31011a15ab36ae6c1c215ba6bd0e2e53168). |
 
 The earlier Vox, MFT and teamy-codex observations remain dated to the inspection below.
 
