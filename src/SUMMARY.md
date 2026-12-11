@@ -29,6 +29,7 @@
     - [Cooperative cancellation](cancellation.md)
     - [CLI output shapes](output-shape.md)
     - [Interactive terminal interfaces](terminal-interfaces.md)
+      - [Inline Ratatui with scrollback logs](inline-ratatui-logs.md)
       - [Terminal ownership and logs](terminal-ownership.md)
       - [Terminal and Windows foundation roadmap](terminal-foundation-roadmap.md)
       - [Async terminal work](async-terminal-ui.md)

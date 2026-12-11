@@ -56,7 +56,7 @@ Let the operation emit typed facts that a UI reduces into display state. A propo
 
 Bound queued updates and retained state separately. Coalesce frequent progress into the latest state per drive or bounded region buckets, handle out-of-order read completions, and preserve final outcomes. A slow renderer must not hold up disk reads or index work. The UI requests cancellation, while the work owner drains its workers and reports the resulting state; closing the view alone does not prove the work stopped.
 
-Use [one terminal owner](terminal-ownership.md#put-logs-above-an-inline-view) to serialize grid redraws with diagnostic output above an inline stderr viewport. Preserve stdout for command results and use ordinary diagnostics when the required terminal streams are redirected. Test the state reduction and half-cell colours with synthetic ranges and Ratatui's test backend, including tiny views, resize and overlapping completions. Qualify Unicode, log wrapping, cancellation and terminal restoration in the intended host separately.
+Use [one terminal owner](terminal-ownership.md#put-logs-above-an-inline-view) and the [inline Ratatui scrollback guide](inline-ratatui-logs.md) to serialize grid redraws with diagnostic output above an inline stderr viewport. Preserve stdout for command results and use ordinary diagnostics when the required terminal streams are redirected. Test the state reduction and half-cell colours with synthetic ranges and Ratatui's test backend, including tiny views, resize and overlapping completions. Qualify Unicode, log wrapping, cancellation and terminal restoration in the intended host separately.
 
 ## Keep the loaded runtime between turns
 
