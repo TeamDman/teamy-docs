@@ -11,6 +11,14 @@
 
 These versions describe the inspected implementations, not a shared pin or an upgrade recommendation. Compatibility of egui and companion crates must be checked together. Neither this review nor an existing GUI proves accessibility, input-method behavior, or performance for a new application.
 
+## Prototype layout, then test the interaction
+
+Use a breadboard when the question is which places and actions the user needs. Use a rough layout when the question is where those things go. Ryan Singer's [Shape Up chapter on finding the elements](https://basecamp.com/shapeup/1.3-chapter-04) calls the latter a *fat marker sketch*. Skip polish until the arrangement is worth testing. If the risk is an interaction such as selecting a phrase across Markdown formatting, build a small native prototype instead of refining the sketch.
+
+In the [Teamy Git review design](https://github.com/TeamDman/teamy-git/discussions/1#discussioncomment-20475217), hiding Explorer should return its width to the reader; it should not leave a gutter. Source and rendered preview side by side are a different arrangement. Test those representative states rather than capturing every panel combination.
+
+Keep the document revision and comment anchor separate from the window's active tab, open panels, and scroll position. A CLI can reveal the active file through a named action and report which rows are visible. An app-owned capture can show whether the layout matches that state. Use the state to check that an action did the right thing, and the image to check that the result looks right. Before allowing an agent to capture a window, scope the permission separately from permission to inspect the view state.
+
 ## Reuse the log UI with care
 
 CM's collector is a `tracing_subscriber` layer, and its logs tile passes a collector handle to `egui_tracing::Logs`. The [inspected fork](https://github.com/TeamDman/egui_tracing/tree/1042b72161d2462ab8dc89095663456e2f08ad5a) provides a table with level and target filters and a clear action. CM's inspected manifest also has a local path patch to that fork; a dependency declaration alone does not establish a reproducible shared build.
