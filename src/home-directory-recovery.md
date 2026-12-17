@@ -22,6 +22,8 @@ One silver lining: PowerShell 7's `Remove-Item` unlinked directory junctions and
 
 The full structured transcripts from both Antigravity and OpenCode (including the prompt file, delegation steps, stdout log, and the exact `Remove-Item` tool call) are archived in the [user-home-deleted-evidence gist](https://gist.github.com/TeamDman/540aa136ca67fecbfa23646263cf4d6d).
 
+The [original TeamDman thread on X](https://x.com/TeamDman/status/2129412876465254778) is the public incident report, posted December 6, 2026. It records the home-directory wipe and the role of Backblaze in recovery. Use this chapter, not the social post, as the recovery runbook.
+
 ## Why a single monolithic restore failed
 
 Attempting one bulk Backblaze restore of the entire user profile crashed the restore client (`0xc0000409`) inside huge, high-churn cache trees (such as `AppData\Local\uv\cache`), leaving roughly 190 GB of temporary staging state on disk. Splitting the restore into bounded offline downloads and reconciling them with `teamy-mover` solved both stability and safety.
