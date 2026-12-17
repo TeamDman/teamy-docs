@@ -13,6 +13,7 @@ create-missing = false
 default-theme = "light"
 preferred-dark-theme = "navy"
 site-url = "/teamy-docs/"
+additional-css = ["src/post-reference.css"]
 git-repository-url = "https://github.com/TeamDman/teamy-docs"
 
 [output.html.playground]

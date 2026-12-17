@@ -78,7 +78,7 @@ The [manifest](https://github.com/bevyengine/bevy/blob/b56fc29d3016e641754765244
 
 ### Cursor Hero v2 modeling references
 
-Review these references early when the Cursor Hero v2 Bevy modeling work resumes, before choosing an approach to human anatomy, articulation and motion.
+Start with [Modelling biology: Cursor Hero v2](modelling-biology.md#cursor-hero-v2) for the committed base, newer anatomy and motion references, and an incremental-input test. Keep the sources below as earlier prior art.
 
 - [MS-Human-700](https://github.com/LNSGroup/MS-Human-700): candidate prior art for human body structure and movement. The [README at `2d68695`](https://github.com/LNSGroup/MS-Human-700/blob/2d686957aefd5739cf4d2859a6acfd94c8f84400/README.md), reviewed on 25 October 2026, describes MuJoCo XML and assets for a whole-body musculoskeletal model with 700 muscle actuators, plus separate legs-locomotion and right-arm/hand manipulation variants. Bevy integration and suitability for Cursor Hero v2 have not been evaluated.
 - [Related X post by @jaskirat](https://x.com/jaskirat/status/2114193087253913639?s=20): unverified related reference. Retrieval returned HTTP 403 on 25 October 2026; its contents and relationship to MS-Human-700 remain unverified. Revisit the exact link during the early review.

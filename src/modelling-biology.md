@@ -1,0 +1,41 @@
+# Modelling biology
+
+Use this page to choose what needs to be anatomically accurate, what needs to move plausibly, and what just needs to read clearly on screen. These are references, not adopted dependencies.
+
+- **Anatomy** describes structure and shape. [MS-Human-700](https://github.com/LNSGroup/MS-Human-700/blob/2d686957aefd5739cf4d2859a6acfd94c8f84400/README.md) is a MuJoCo musculoskeletal source reference, with distinct whole-body and arm/hand models. See the [earlier review](ui-frameworks.md#cursor-hero-v2-modeling-references) for the related, still-unverified X reference.
+- **Articulation** describes how that structure poses. [Humanoit](https://github.com/azakhary/humanoit#save-and-export) documents posed and neutral rigged GLB exports. Review the [asset-specific licenses](https://github.com/azakhary/humanoit/blob/main/LICENSES.md) before reusing a mesh or rig.
+- **Simulation** describes how motion evolves under forces and constraints. A convincing silhouette is not proof of a correct gait, contact force, or muscle model.
+
+## Cursor Hero v2
+
+[Cursor Hero source at `9ba3be8`](https://github.com/TeamDman/Cursor-Hero/tree/9ba3be8c66d468f0d3e54da5e6b1b4cd0e7718e5) is the verified committed base of the v2 work on 16 December 2026, not a published snapshot of the uncommitted revamp.
+
+Start with one hand pressing one key. Feed the same synthetic press and release through replay and live-style event delivery. Two streams with the same prefix must have identical early poses; key repeat must not add a strike; reset must release the pose. A keyboard event identifies the key, not which finger the person used. [OpenPiano](modelling-cad.md#openpiano) is a contact and presentation reference, but its score-wide planner can look ahead. Live typing cannot.
+
+## Anatomy and motion references
+
+<article class="post-reference" aria-label="Humanoit reference">
+<p class="post-reference-byline"><a class="post-reference-avatar" href="https://x.com/azakhary" aria-label="Avetis Zakharyan on X">AZ</a> <a href="https://x.com/azakhary"><strong>Avetis Zakharyan</strong> @azakhary</a></p>
+<p><strong>Humanoit</strong> · <time datetime="2026-12-16">2026-12-16</time></p>
+<p>A browser character editor with articulated hands, body and face controls, and cloth simulation. Use it as a rigging and authoring reference, not a validated biomechanical model.</p>
+<p class="post-reference-stages">RIG <span aria-hidden="true">→</span> POSE <span aria-hidden="true">→</span> DEFORM</p>
+<p><a href="https://x.com/azakhary/status/2133222828396724334">View original post and media on X</a></p>
+</article>
+
+<article class="post-reference" aria-label="Articulated figure in motion reference">
+<p class="post-reference-byline"><a class="post-reference-avatar" href="https://x.com/JunjunAi123" aria-label="AIGC左君 on X">JU</a> <a href="https://x.com/JunjunAi123"><strong>AIGC左君</strong> @JunjunAi123</a></p>
+<p><strong>Articulated figure in motion</strong> · <time datetime="2026-12-14">2026-12-14</time></p>
+<p>A clip of an articulated, neutral grey figure. Useful for studying how the shoulder, elbow and wrist read in motion; the production method and asset provenance are not established by the post.</p>
+<p class="post-reference-stages">SHOULDER <span aria-hidden="true">→</span> ELBOW <span aria-hidden="true">→</span> WRIST</p>
+<p><a href="https://x.com/JunjunAi123/status/2132674003605336312">View original post and media on X</a></p>
+</article>
+
+<article class="post-reference" aria-label="Simulated cheetah gait reference">
+<p class="post-reference-byline"><a class="post-reference-avatar" href="https://x.com/shinboson" aria-label="Shin Megami Boson on X">SH</a> <a href="https://x.com/shinboson"><strong>Shin Megami Boson</strong> @shinboson</a></p>
+<p><strong>Simulated cheetah gait</strong> · <time datetime="2026-10-12">2026-10-12</time></p>
+<p>A physics-driven cheetah animation. The author calls out that the demonstrated gait is transverse rather than rotary: a visually convincing result can still model the wrong motion.</p>
+<p class="post-reference-stages">SIMULATE <span aria-hidden="true">→</span> RENDER <span aria-hidden="true">→</span> COMPARE</p>
+<p><a href="https://x.com/shinboson/status/2109695482050351218">View original post and media on X</a></p>
+</article>
+
+See [Making Mira](modelling-for-video.md#reference-demos) for documenting iterative character work, [CAD](modelling-cad.md) for rigid parts and fit, and [the video chapter](modelling-for-video.md) for separating simulation from presentation.

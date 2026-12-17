@@ -1,0 +1,29 @@
+/* Static reference cards; no remote fonts, images, or scripts. */
+.post-reference {
+    margin: 1.25em 0;
+    padding: .8em 1em;
+    border: 1px solid var(--sidebar-fg);
+    border-radius: .8em;
+    max-width: 44rem;
+    break-inside: avoid;
+}
+.post-reference p { margin: .45em 0; }
+.post-reference .post-reference-byline { display: flex; align-items: center; flex-wrap: wrap; gap: .55em; }
+.post-reference .post-reference-avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 2.15em;
+    height: 2.15em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-weight: bold;
+    text-decoration: none;
+}
+.post-reference .post-reference-stages {
+    background: var(--sidebar-bg);
+    padding: .45em .7em;
+    border-radius: .4em;
+    font-family: var(--mono-font);
+    font-size: .9em;
+    overflow-wrap: anywhere;
+}

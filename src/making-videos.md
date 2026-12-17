@@ -1,5 +1,7 @@
 # Make videos with code
 
+For scene, camera and rig references before choosing a renderer, start with [Modelling for video](modelling-for-video.md).
+
 Revisit these references when reusable video layouts, explanatory motion graphics or precise mathematical animation become useful. They are external options, not adopted Teamy dependencies. Initial references were reviewed on 7 October 2026; later additions are dated below. No local rendering or integration was tested.
 
 | Pressure or purpose | Reference | Suitability and limits |
