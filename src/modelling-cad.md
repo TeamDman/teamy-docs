@@ -18,8 +18,9 @@ Keep editable source alongside exchange exports. Use STEP when handing off solid
 <p>A WebGL piano demo with visible finger-to-key contact. The project plans fingering from MIDI and exposes MCP control. Study the mechanism and timing separately from the render.</p>
 <p class="post-reference-stages">NOTE <span aria-hidden="true">→</span> FINGER <span aria-hidden="true">→</span> KEY</p>
 <p><a href="https://x.com/xueqiaoxu/status/2132955113333629352">View original post and media on X</a></p>
+<p>Code: <a href="https://github.com/qiao/openpiano">OpenPiano</a> (demo implementation).</p>
 </article>
 
-[Source](https://github.com/qiao/openpiano#architecture) · [demo](https://openpiano.net/). This is a **mechanical visualization**, not a parametric manufacturing model. Use it to study hand/key geometry and the presentation of linked parts. For an actual fit check, start with one key, its pivot, travel, and clearance; validate the scene against a measured part before calling it a CAD reference.
+[Architecture](https://github.com/qiao/openpiano#architecture) · [demo](https://openpiano.net/). This is a **mechanical visualization**, not a parametric manufacturing model. Use it to study hand/key geometry and the presentation of linked parts. For an actual fit check, start with one key, its pivot, travel, and clearance; validate the scene against a measured part before calling it a CAD reference.
 
 Related: [biological articulation](modelling-biology.md) and [timed rendering](modelling-for-video.md).

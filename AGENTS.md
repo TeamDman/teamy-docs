@@ -15,3 +15,12 @@ The site currently uses GitHub's default project address. Custom-domain DNS and 
 New Teamy CLI projects are expected to use Rust and `teamy-rust-cli`. Ground guidance in the template and reference implementations, with revision-specific source links. Explain why we keep each capability and distinguish observed behavior, local additions and requirements still to implement. Do not present a generic checklist for an unrelated language as our project starting point.
 
 Organize chapters by the problems they solve. Link projects as implementation references within those topics. Add common intent wording to the problem index so a person or agent can find prior art without knowing its repository name. Curated external references and stars must have a named purpose and an explicit evidence/adoption status.
+
+# Capture X references with their sources
+
+When a documentation request mentions an X post, retain its canonical public post permalink in the appropriate chapter, even if its contents or sources cannot be verified. Deduplicate by post ID, not URL spelling. Never publish private posts or raw account exports.
+
+- Record the author/profile, date when verified, a short original description, and what the reference is useful for. Clearly label unverified content or claims.
+- Check the post, the author's linked replies and upstream project material for related public GitHub repositories. Keep the one-to-many relationship explicit: one post can have an implementation, an upstream dependency, and several integrations or reproducibility repositories. Label each relationship; use immutable source links for specific implementation claims when available. Do not assign a repo to a post solely because it looks similar.
+- If no public source was verified, say so and keep the original link. Where the same post is relevant to multiple chapters, prefer one maintained card and link to it from the others.
+- Use an offline text card and original link by default. Do not add screenshots of X posts or their media. Do not automatically load a social embed, hotlink avatars or media, or include copied videos. Treat a live widget and any separate, rights-cleared media as deliberate additions, not part of automatic source capture. See [mdBook embeds and offline cards](src/modelling-for-video.md#preserve-post-references-offline).

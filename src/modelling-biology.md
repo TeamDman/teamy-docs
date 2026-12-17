@@ -20,6 +20,7 @@ Start with one hand pressing one key. Feed the same synthetic press and release 
 <p>A browser character editor with articulated hands, body and face controls, and cloth simulation. Use it as a rigging and authoring reference, not a validated biomechanical model.</p>
 <p class="post-reference-stages">RIG <span aria-hidden="true">→</span> POSE <span aria-hidden="true">→</span> DEFORM</p>
 <p><a href="https://x.com/azakhary/status/2133222828396724334">View original post and media on X</a></p>
+<p>Code: <a href="https://github.com/azakhary/humanoit">Humanoit editor</a> · <a href="https://github.com/zhojyu/nedo">NeDO solver</a> · <a href="cloth-simulation.html#posts-and-related-code">cloth source map</a>.</p>
 </article>
 
 <article class="post-reference" aria-label="Articulated figure in motion reference">
@@ -28,6 +29,7 @@ Start with one hand pressing one key. Feed the same synthetic press and release 
 <p>A clip of an articulated, neutral grey figure. Useful for studying how the shoulder, elbow and wrist read in motion; the production method and asset provenance are not established by the post.</p>
 <p class="post-reference-stages">SHOULDER <span aria-hidden="true">→</span> ELBOW <span aria-hidden="true">→</span> WRIST</p>
 <p><a href="https://x.com/JunjunAi123/status/2132674003605336312">View original post and media on X</a></p>
+<p>No public implementation repo verified for this clip.</p>
 </article>
 
 <article class="post-reference" aria-label="Simulated cheetah gait reference">
@@ -36,6 +38,7 @@ Start with one hand pressing one key. Feed the same synthetic press and release 
 <p>A physics-driven cheetah animation. The author calls out that the demonstrated gait is transverse rather than rotary: a visually convincing result can still model the wrong motion.</p>
 <p class="post-reference-stages">SIMULATE <span aria-hidden="true">→</span> RENDER <span aria-hidden="true">→</span> COMPARE</p>
 <p><a href="https://x.com/shinboson/status/2109695482050351218">View original post and media on X</a></p>
+<p>No public implementation repo verified for this gait demo.</p>
 </article>
 
-See [Making Mira](modelling-for-video.md#reference-demos) for documenting iterative character work, [CAD](modelling-cad.md) for rigid parts and fit, and [the video chapter](modelling-for-video.md) for separating simulation from presentation.
+See [Cloth simulation](cloth-simulation.md) for garments and solver comparisons. See [Making Mira](modelling-for-video.md#reference-demos) for documenting iterative character work, [CAD](modelling-cad.md) for rigid parts and fit, and [the video chapter](modelling-for-video.md) for separating simulation from presentation.

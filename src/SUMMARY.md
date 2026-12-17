@@ -68,6 +68,7 @@
     - [Repository hygiene and scratch](repository-hygiene.md)
   - [Plan an owned email CLI](email-planning.md)
   - [Modelling biology](modelling-biology.md)
+    - [Cloth simulation](cloth-simulation.md)
   - [Modelling with CAD](modelling-cad.md)
   - [Modelling for video](modelling-for-video.md)
     - [Make videos with code](making-videos.md)
