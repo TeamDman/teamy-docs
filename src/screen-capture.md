@@ -30,6 +30,16 @@ Cursor-Hero uses Serde-derived structs and enums for application snapshots. Its 
 
 Reuse those domain shapes with a selected-target collector and explicit unknown outcomes. Stable object IDs, snapshot revisions, Facet schemas and constrained intent proposals are a [proposed model boundary](model-adoption.md#define-the-typed-model-contract), not capabilities already supplied by this Serde implementation. Process IDs and window handles help locate a target; define identity and freshness separately.
 
+## Compare semantics with pixels
+
+Cursor-Hero also contains an [egui UI Inspector](https://github.com/TeamDman/Cursor-Hero/tree/9ba3be8c66d468f0d3e54da5e6b1b4cd0e7718e5/crates/ui_inspector) with tree, properties and preview modules. This is a host component, not evidence of a separately shipped viewer.
+
+
+For a repeatable UI observation, bind a window and snapshot revision to its accessibility tree and a screenshot crop taken in the same coordinate space. Record control role, name, supported actions, bounds and the evidence for a candidate match. Keep full-resolution frames local by default; use a small patch or downscaled frame for the question actually being asked. UIA is a provider's claim about semantics, and pixels are evidence of appearance, not permission to act. A mismatch should make the automation uncertain, not silently fall back to a speculative click.
+
+As a first fixture, annotate a synthetic diff viewer at two DPI settings: open a known comparison, switch focus, and accept no inferred edit. Reproduce matching controls when pixels change and refuse an operation when either target identity or snapshot freshness cannot be established. A recorded walkthrough can supply observed transitions; it cannot establish hidden behavior or unobserved error cases.
+
+
 ## Keep capture separate from workflows
 
 ShareX's [CLI dispatcher can upload files or download and upload URLs](https://github.com/ShareX/ShareX/blob/9fb873fcbf5060d789d5c14ce54180a0d13f3bbf/ShareX/ShareXCLIManager.cs#L46-L72). Use a local capture API when the intended operation is acquisition alone. Its optional taskbar-hiding setting also changes desktop state during window capture.
