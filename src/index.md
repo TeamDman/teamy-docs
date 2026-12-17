@@ -1,28 +1,29 @@
 # Teamy Docs
 
+A field guide to building tools, testing ideas, and finding the code behind them. Start with [Find a solution](problem-index.md) if you know what you want to do but don't know which project already does it.
+
+## Start with what you're trying to do
+
+- **Build a Rust tool.** [Start a Rust project](rust-cli-template.md), then work through [command-line design](good-cli.md), [logging](logging.md), [typed output](output-shape.md), and [cancellation](cancellation.md).
+- **Build something people can see or use.** Compare [desktop UI frameworks](ui-frameworks.md), work on [screen capture](screen-capture.md), or [make videos with code](making-videos.md).
+- **Put a model or agent to work.** Explore [local models and audio](machine-learning.md), [agent harnesses](agent-harnesses.md), and [how to delegate only the authority an action needs](delegated-authority.md).
+- **Work with infrastructure or files.** Browse [cloud infrastructure and IaC](cloud-infrastructure.md), [source and file organization](source-and-files.md), or [how to read takeout archives](takeout-archives.md).
+- **Work on a game or mod.** Start with [Playing games](playing-games.md) or go straight to [automating a Minecraft development client](minecraft-client-automation.md).
+
+## From the modelling notebook
+
+- [Who gets to move the hand?](typed-skeletons-and-partial-borrows.md) starts with a human skeleton in Bevy and follows the question of who can access one field through Rust, Facet, shell permissions, and a Minecraft mod.
+- [Cloth simulation](cloth-simulation.md) compares what the NeDO and XPBD examples actually show and where Avian fits.
+- Browse the reference collections for [biology and motion](modelling-biology.md), [CAD and parametric design](modelling-cad.md), and [modelling for video](modelling-for-video.md).
+
 ## Standards and reference material
 
-Read [TeamyStyle](teamystyle.md) for normative engineering rules and its [template decision inventory](teamystyle-template-audit.md) for source and enforcement scope. The separate Guides and references part contains implementation guides, repository indexes and surveys. Inclusion there records discovery or evidence; it is not endorsement or dependency adoption. An explicit recommendation needs a named purpose, rationale, source evidence and accepted decision status.
-
-
-Use [Find a solution](problem-index.md) to look up the problem you want to solve. This book explains how we have solved problems in our tools, why we chose those approaches and where to inspect the code. You should not need to know a project's name to discover its useful work.
-
-The first two areas are [writing programs](writing-programs.md) and [playing games](playing-games.md). Both benefit from explicit goals and feedback, but their rewards and acceptable experiments can differ. The [glossary](glossary.md) gives shared terms without forcing every activity into the same model.
-
-For new Teamy CLI projects, use Rust and [teamy-rust-cli](rust-cli-template.md). Learn the template's command routing, [logging](logging.md), [typed output](output-shape.md) and [cancellation](cancellation.md) before extending it. The book records both working capabilities and observed gaps, with links to their implementations.
-
-The software topics are [command-line tools](good-cli.md), [desktop applications](desktop-applications.md), [machine learning and audio](machine-learning.md), and [source and file organization](source-and-files.md). Their implementation references connect each purpose to our prior art. [Curation](curating-prior-art.md) also brings in selected external references, including candidates found in public GitHub stars.
-
-A documented expectation does not mean every existing tool already meets it. Public source snapshots, branch work and local prototypes are identified where their status matters.
-
-This book contains unclassified guidance and synthetic examples approved for a public audience. [Publication and audiences](publication.md) describes that boundary and the GitHub Pages publishing workflow.
-
-Start with the [CLI definition](glossary.md#cli) when the command-line vocabulary is unfamiliar.
+[TeamyStyle](teamystyle.md) is where the engineering rules live. Its [template decision inventory](teamystyle-template-audit.md) explains where those rules come from and what's enforced. The guides and reference collections are different: a link can be worth studying without being a recommendation to adopt it. See [how we curate prior art](curating-prior-art.md).
 
 ## Prompts and skills
 
-[Prompts and skills](prompts-and-skills.md) keeps useful snippets and their sources, including finding hidden state machines and describing system behavior through CLI commands. It also links to the reusable workspace skills repository.
+[Prompts and skills](prompts-and-skills.md) collects reusable techniques, from finding hidden state machines to describing behavior through CLI commands.
 
 ## Further guidance
 
-[TeamDman/Guides](https://github.com/TeamDman/Guides) contains existing tutorials and explanations. Follow a topic's source guidance and verify its applicability to the version and platform in use.
+Use the [glossary](glossary.md) for unfamiliar terms and [TeamDman/Guides](https://github.com/TeamDman/Guides) for additional tutorials. [Publication and audiences](publication.md) explains what belongs in this public book.
