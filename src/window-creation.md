@@ -32,3 +32,5 @@ Microsoft documents [menu destruction](https://learn.microsoft.com/en-us/windows
 Distinguish all three `GetMessageW` outcomes: an error (`-1`), quit (`0`) and an available message (positive). Both inspected reference loops currently use a Boolean conversion and miss the error distinction. The published helper also checks class registration with a debug assertion rather than a production error return. Use the [GetMessageW contract](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getmessagew) when adapting that code.
 
 Keep slow work outside the event callback and define worker shutdown explicitly. Piing demonstrates that separation, with limits described in [the tray chapter](system-tray.md#adapt-the-known-limits). These implementations are discoverable prior art, with concrete adaptation work.
+
+For opaque or black windows, see [Diagnose window transparency on Windows](windows-window-transparency.md).

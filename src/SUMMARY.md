@@ -41,6 +41,7 @@
     - [System tray icons](system-tray.md)
     - [Native message boxes](native-message-boxes.md)
     - [Window creation](window-creation.md)
+    - [Diagnose window transparency on Windows](windows-window-transparency.md)
     - [Screen capture and window observations](screen-capture.md)
       - [Plan a fast Rust screenshot workflow](sharex-replacement.md)
     - [Terminal integration](terminal-integration.md)
