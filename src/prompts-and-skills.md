@@ -2,6 +2,12 @@
 
 Teamy Docs is the broader reference for useful prompts, their purpose and their sources. Keep a short prompt short. Package it as a skill only when repeated use needs additional instructions or supporting tools. [TeamDman/skills](https://github.com/TeamDman/skills) holds the reusable workspace skills; their executable instructions live there, while this book retains the wider explanation and links.
 
+## Put the question after long reference material in Gemini
+
+[Google's Gemini long-context guide](https://aistudio.google.com/docs/long-context#where-is-the-best-place-to-put-my-query-in-the-context-window) recommends placing a specific query after a large block of reference material. For example, give Gemini the relevant excerpts from a design document, then ask: “Which sections define how approval changes after the source revision changes? Cite the section headings.” Keep system instructions separate and treat the excerpts as evidence, not instructions.
+
+This is guidance for long-context Gemini requests, not a rule for every model or every short prompt. To test it in a harness, run the same model with the same documents and question in both orders. Score whether the answers are supported by the source, not how polished they sound.
+
 ## Find hidden state machines
 
 [Trevin Chow (@trevin), 6 November 2026](https://x.com/trevin/status/2118690987153186845), expanded [Steve Ruiz (@steveruizok), 31 October 2026](https://x.com/steveruizok/status/2116552016218710389): "find all of the implicit state machines in my app".
