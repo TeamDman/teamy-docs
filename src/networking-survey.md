@@ -16,6 +16,13 @@ The [protocol](https://github.com/anomalyco/opentunnel/blob/0cad49c74303bfdb2c04
 
 Hosting is a Rust server on Fly.io with MySQL, ACME issuance and DNS integration. Server source and deployment configuration are included; operating a replacement requires those dependencies and a domain/certificate setup ([server documentation](https://github.com/anomalyco/opentunnel/blob/0cad49c74303bfdb2c0495e9c58fd1bdb9d619db/docs/server.md)). The README lists Linux/macOS x64 and arm64 binaries, Rust and TypeScript clients (Bun/Node/Deno); Windows and mobile-client support were not established. [MIT license](https://github.com/anomalyco/opentunnel/blob/0cad49c74303bfdb2c0495e9c58fd1bdb9d619db/LICENSE); latest release observed: [v0.5.1](https://github.com/anomalyco/opentunnel/releases/tag/v0.5.1). Release availability is not production-readiness evidence.
 
+## Thermite: plan and apply infrastructure
+
+[Anomaly's Thermite](https://github.com/anomalyco/thermite) fits a different layer from OpenTunnel. [Dax's Inferno Cluster post](https://x.com/thdxr/status/2132243345980399971) describes the motivation: bare-metal servers in several locations, each running the stack to reduce network hops. His [Blood implementation post](https://x.com/thdxr/status/2131930003906740528) is a second discovery reference. Neither post establishes a shipped cluster scheduler or independently verified latency.
+
+The [Blood library documentation](https://github.com/anomalyco/thermite/blob/dev/blood/LIBRARY.md) separates a stage's `plan()` and `apply(plan)`; the embedding host owns approvals, display and cancellation. This is useful prior art for an infrastructure operation that a human can inspect before an agent runs it. An infrastructure planner is not an ingress tunnel, peer transport, or a service that schedules and reconciles running workloads. Source review only; not installed or evaluated locally.
+
+
 ## Tunnet: private QUIC mesh plus optional ingress
 
 [Mesh documentation](https://docs.tunnet.io/products/mesh/) describes an IP overlay using QUIC/iroh rather than WireGuard, direct peer paths with NAT traversal and relay fallback. It includes DNS, subnet routes and exit nodes. The [installation guide](https://docs.tunnet.io/guide/installation) documents Linux, macOS and Windows, with privileges required for the TUN interface; native Android/iOS clients were not established.

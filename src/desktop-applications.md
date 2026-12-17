@@ -16,6 +16,13 @@ Choose the behavior your application needs, then reuse its prior art. A tray ico
 
 The CLI template does not currently supply a tray icon or desktop event loop. Add that capability explicitly when it serves the application. Connect background work to [logging](logging.md) and [cancellation](cancellation.md), and keep slow operations off the event thread.
 
+## Replace a desktop surface, not the operating system
+
+[WinRust](https://github.com/Lemxy/WinRust) is prior art for a configurable Rust taskbar, launcher, tray host, and optional Explorer-shell replacement. [The original X post](https://x.com/i/web/status/2124317206641308122) is the discovery reference. The project documents vertical placement and auto-hide; that is a smaller question than replacing the desktop shell. Hosting a tray requires compatibility with apps' notifications and callbacks. For example, [WinRust explicitly handles Tailscale waiting for a taskbar position](https://github.com/Lemxy/WinRust/blob/8f692b2d4702debfb2962fc9f5fc79e956963203/plugins/topbar/src/tray.rs#L168-L170).
+
+Replacing Explorer does not replace [DWM](https://learn.microsoft.com/en-us/windows/win32/dwm/dwm-overview) or take over [the file dialog selected by another application](https://learn.microsoft.com/en-us/windows/win32/shell/common-file-dialog). Distinguish a custom bar, a folder manager, the desktop shell, and OS composition. Its installer can affect Windows Search and other defaults; inspect those effects separately before proposing an isolated test. This is source review, not a recommendation to install or replace Explorer.
+
+
 ## Button sounds for UI feedback
 
 [Button Sounds](https://buttons.joshwcomeau.com/) is Josh W. Comeau’s interactive collection of recorded clicks, presses, and toggles. It uses multiple recordings of each sound so repeated presses don’t play the exact same sample. The [source repository](https://github.com/joshwcomeau/button-sounds) includes a JavaScript library and documents [standalone WAV and MP3 files](https://github.com/joshwcomeau/button-sounds/blob/main/docs/raw-audio-files.md) for use outside JavaScript.
