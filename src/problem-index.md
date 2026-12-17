@@ -97,6 +97,7 @@ Want a faster screenshot hotkey or a Rust ShareX replacement? See [Plan a fast R
 | Inspect or test a Rust UI headlessly with anomalyco Rune | [Rune UI framework](ui-frameworks.md#rune) | Upstream headless inspection and scripted-input reference; no local execution or adoption. |
 | Build an egui/eframe desktop app, tiled UI or log viewer | [egui and eframe in Teamy projects](egui-eframe.md) | Existing CM and Hyper Backup Explorer implementations and log collector limitations. |
 | Resume Cursor Hero v2 Bevy modelling, anatomy or hand articulation | [Modelling biology](modelling-biology.md#cursor-hero-v2) | Committed-base permalink, Humanoit, MS-Human-700 and live input versus replay. |
+| Model a skeleton as Rust data, borrow individual joints, or project rig state into Bevy | [Who gets to move the hand?](typed-skeletons-and-partial-borrows.md) | Stable Rust and proposed view types, Facet reflection, ECS binding, and disclosure. |
 | Compare cloth solvers, drape a garment or add cloth to Bevy | [Cloth simulation](cloth-simulation.md) | NeDO and XPBD evidence, Avian collision integration, and matched-scene qualification. |
 | Design a dimensioned part or model a mechanical movement | [Modelling with CAD](modelling-cad.md) | Parametric solids and exchange formats; OpenPiano as visual mechanism prior art. |
 | Stage a 3D model for an explainer, or keep post references offline | [Modelling for video](modelling-for-video.md) | Scene, time, camera and render; Teamy Storytelling and offline reference cards. |

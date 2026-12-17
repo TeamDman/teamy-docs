@@ -12,6 +12,8 @@ Use this page to choose what needs to be anatomically accurate, what needs to mo
 
 Start with one hand pressing one key. Feed the same synthetic press and release through replay and live-style event delivery. Two streams with the same prefix must have identical early poses; key repeat must not add a strike; reset must release the pose. A keyboard event identifies the key, not which finger the person used. [OpenPiano](modelling-cad.md#openpiano) is a contact and presentation reference, but its score-wide planner can look ahead. Live typing cannot.
 
+Read [Who gets to move the hand?](typed-skeletons-and-partial-borrows.md) for the typed-rig, Bevy, partial-borrow, and disclosure design note.
+
 ## Anatomy and motion references
 
 <article class="post-reference" aria-label="Humanoit reference">
