@@ -38,7 +38,15 @@ Start with one hand pressing one key. Feed the same synthetic press and release 
 <p>A physics-driven cheetah animation. The author calls out that the demonstrated gait is transverse rather than rotary: a visually convincing result can still model the wrong motion.</p>
 <p class="post-reference-stages">SIMULATE <span aria-hidden="true">→</span> RENDER <span aria-hidden="true">→</span> COMPARE</p>
 <p><a href="https://x.com/shinboson/status/2109695482050351218">View original post and media on X</a></p>
-<p>No public implementation repo verified for this gait demo.</p>
+<p>See the <a href="https://x.com/shinboson/status/2097054377026424980">earlier cheetah progress post</a> quoted in the announcement. No public implementation repo verified for the gait demo.</p>
 </article>
 
 See [Cloth simulation](cloth-simulation.md) for garments and solver comparisons. See [Making Mira](modelling-for-video.md#reference-demos) for documenting iterative character work, [CAD](modelling-cad.md) for rigid parts and fit, and [the video chapter](modelling-for-video.md) for separating simulation from presentation.
+
+## Creature motion study
+
+[Shin Megami Boson's September announcement](https://x.com/shinboson/status/2096390580594995519) links directly to [Lystrosaurus in Motion](https://lystrosaurus-motion-study.pages.dev/). The project shows how to present a generated reconstruction, motion reference, tracked surface, inferred rig and rendered result as separate artifacts. The public site also includes a [cheetah study](https://lystrosaurus-motion-study.pages.dev/cheetah). Treat it as related visual and workflow prior art, not proof that it is the code behind the separate cheetah-gait post. The site's reconstruction and fit checks are not validation of extinct-animal motion. No public source repo for the study was verified.
+
+## Evaluate expensive simulation candidates
+
+[Shin Megami Boson's December post](https://x.com/shinboson/status/2127855341979230352) points directly to [EpistemicEvolution](https://github.com/ShinMegamiBoson/epistemicevolution/tree/2fef090c00df9807c09b58d2e438674c69dd0fb0). It is separate optimization prior art, not the anatomy, rig, or gait simulator. Its documented approach uses inexpensive proxy evaluations to decide which candidates justify a full run. For a future gait or cloth search, keep reference motion separate from fitting data, occasionally fully evaluate rejected candidates, and measure wall-clock cost and false rejections. Upstream benchmark claims were not reproduced here.

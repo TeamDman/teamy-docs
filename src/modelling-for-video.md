@@ -19,6 +19,8 @@ A [CAD](modelling-cad.md) export can supply rigid geometry, and a [biological mo
 
 [OpenPiano](modelling-cad.md#openpiano) is a good example of a timed event becoming visible contact. [The cheetah gait clip](modelling-biology.md#anatomy-and-motion-references) is good prior art for showing the structure behind the motion; the visual result and the motion's correctness are separate.
 
+[Lystrosaurus in Motion](modelling-biology.md#creature-motion-study) is a useful production breakdown: it keeps the reference frames, tracking, mesh and final render inspectable instead of presenting one opaque clip.
+
 ## Preserve post references offline
 
 Teamy Docs uses [mdBook 0.5.4's standard HTML renderer](https://github.com/rust-lang/mdBook/blob/v0.5.4/guide/src/format/configuration/renderers.md). The book already registers a local stylesheet in `[output.html].additional-css`. It has no custom theme, preprocessor, or widget script configured.
