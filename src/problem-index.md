@@ -37,7 +37,7 @@ New Teamy CLI projects use Rust and [teamy-rust-cli](rust-cli-template.md). Exte
 | Stop an agent drifting, generate a burndown or choose the next migration item | [Keep a migration aligned and fast](migration-workflows.md) | SFM's local source oracle and a deterministic edit/check loop. |
 | Speed up a slow agent loop, selector or repeated migration check | [Measure iteration overhead](migration-workflows.md#measure-the-complete-iteration) | SFM's observed selector delay; profiling, incremental validation, caching and measured reasoning/delegation choices. |
 | Improve tooling while still completing the work it selects | [Optimize while advancing useful work](performance-analysis.md#optimize-while-advancing-useful-work) | Timed selection across real accepted changes, isolated candidates and a fixed optimization cutoff. |
-| Apply TeamyStyle, structure domain types or review a software design | [TeamyStyle](teamystyle.md) | Established engineering rules, recommendations, concrete examples and review checklist. |
+| Apply TeamyStyle, structure domain types or review a software design | [TeamyStyle](teamystyle.md) and [design review questions](teamystyle.md#questions-for-a-design-review) | Engineering rules, examples and a checklist for finding duplicated decisions, unsafe assumptions and gaps in public APIs. |
 | Start a new Rust CLI | [Understand the template](rust-cli-template.md) | teamy-rust-cli. |
 | Try Rust expressions in a REPL or notebook, or embed Rhai scripting in Rust | [Explore Rust interactively](interactive-rust.md) | Evcxr and Rhai references; embedding remains unadopted. |
 | Render Liquid templates or generate SFM source variants | [Liquid templates](liquid-templates.md) | liquid-rust and SFM's bounded source-projection profile. |

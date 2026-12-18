@@ -76,6 +76,19 @@ pub async fn add_action(
 
 This illustrates ownership and dependency direction, not a provided API or a complete persistence design. Parsing a path does not prove target identity or authorize a move. Keep those checks at the effect boundary. The [plan-record stages](plan-records.md#adopt-typed-records-gradually) explain the distinction between readable, typed and executable contracts.
 
+## Questions for a design review
+
+Trace one case from construction to its observable effect. When a defect recurs, look for the assumption that let both versions pass review. Use these questions to decide where the design needs to change.
+
+1. **What happens if I add a case and forget to update a consumer?** Declare each decision beside the type or operation that owns it. Derive the consequences there, including any that depend on the arguments. If an omission could break a guarantee, make it fail at compilation, registration or validation. Try the new case through every entry point that promises the same behavior.
+2. **What did we know earlier that we are now reconstructing?** Preserve typed values and their origins for as long as they affect a decision. If the team keeps rediscovering a constraint, ask where the handoff lost it. Put the decision, rationale and evidence where the next maintainer will look, or link to the [plan record](plan-records.md) that already explains it.
+3. **What must run to find out whether we can proceed?** Check prerequisites as early as the available evidence allows. A missing input file should surface before a batch overwrites its first destination. Discovery can itself read protected data or have side effects. Authorize that work first. Keep unresolved facts explicit and recheck facts that can go stale at the point of use. Explain what may already have happened if a later check fails.
+4. **If the safeguard unexpectedly allows the operation, what protects us?** Contain the test independently. Use a disposable destination or a recording substitute for the external service. Verify the intended reason for rejection and the absence of the forbidden effect. Change only the decisive fact and observe the successful path in the same fixture.
+5. **What invalid state can I construct through the public API alone?** Try pairing one operation with another's validation, submitting a draft, or using a read reference to change a resource. Include deserialization, reflection, nesting and retries. Let the boundary that establishes a guarantee own the transition. Expose only the authority each caller needs and make the checked path the simplest one to use.
+6. **Which duplicate decision or opportunity for error did this refactor remove?** Identify a choice a caller no longer has to get right. Two consumers can implement the same rule with entirely different code. A shared record of independently set flags can still let them disagree. Prefer a single declaration or computation and remove the redundant choice and any layer that merely forwards it.
+
+Check whether choices can vary independently. A deadline and a use limit can both apply. An enum that forces a choice between them loses a valid case. A list permits two conflicting limits. Give each its own field. When a choice only makes sense in one variant, put it on that variant.
+
 ## Put one type in one discoverable file
 
 Rust code **MUST generally use one file per type**. Name the file after its type in snake case. Keep the type's inherent implementations and focused unit tests beside it. Use module declarations and re-exports to expose a coherent domain; do not turn `mod.rs` into a bag of type definitions.
@@ -117,6 +130,8 @@ Bad: an expanding `types.rs` or `mod.rs` containing all requests, reports, state
 Exceptions **MUST** be narrow and explained beside the affected code, for example generated bindings whose generator controls file layout. Convenience alone is not a blanket exception. Historical reference files sometimes contain several types; studying their parser or logging behavior does not adopt their layout.
 
 ## Keep one meaning across front ends
+
+Front ends **SHOULD** collect intent and present results. Let one domain operation validate, combine and record decisions. Previews, background workers and resumed requests also consume that contract. Make explicit what each can know, what it may do and which work has already run.
 
 The CLI **MUST** remain a usable primary route. A daemon is optional; when present it **MUST** reuse the same typed requests, validation and operation semantics. Transport-specific connection and authentication handling belong at the adapter boundary. Do not duplicate business rules in an IPC handler or require a daemon for work that the project promises to run locally.
 
@@ -276,6 +291,8 @@ MFT's [elevation and daemon forwarding](logging.md#elevation-and-daemon-log-forw
 Use the [template decision and enforcement inventory](teamystyle-template-audit.md) to review the actual Cargo, Clippy, build, path, parser, error, logging, output and test choices. It maps each decision to its reason, source and acceptance evidence, including missing enforcement. Copying a lint configuration without enabling its lint does not establish a gate; banning direct serde APIs does not audit transitive dependencies.
 
 ## Review checklist
+
+For a design change, use the [design review questions](#questions-for-a-design-review) to identify the guarantee, its owner and a test that would expose disagreement.
 
 - [ ] New Rust CLI starts from the recorded template revision and preserves its shared contracts.
 - [ ] First-class Figue arguments and generated help expose the work; Facet is the main integration and new first-party code introduces no serde.
