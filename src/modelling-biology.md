@@ -47,7 +47,7 @@ See [Cloth simulation](cloth-simulation.md) for garments and solver comparisons.
 
 ## Creature motion study
 
-[Shin Megami Boson's September announcement](https://x.com/shinboson/status/2096390580594995519) links directly to [Lystrosaurus in Motion](https://lystrosaurus-motion-study.pages.dev/). The project shows how to present a generated reconstruction, motion reference, tracked surface, inferred rig and rendered result as separate artifacts. The public site also includes a [cheetah study](https://lystrosaurus-motion-study.pages.dev/cheetah). Treat it as related visual and workflow prior art, not proof that it is the code behind the separate cheetah-gait post. The site's reconstruction and fit checks are not validation of extinct-animal motion. No public source repo for the study was verified.
+[Shin Megami Boson's September announcement](https://x.com/shinboson/status/2096390580594995519) links directly to [Lystrosaurus in Motion](https://lystrosaurus-motion-study.pages.dev/), with an [interactive 3D viewer](https://lystrosaurus-motion-study.pages.dev/#viewer). The project shows how to present a generated reconstruction, motion reference, tracked surface, inferred rig and rendered result as separate artifacts. The public site also includes a [cheetah study](https://lystrosaurus-motion-study.pages.dev/cheetah). Treat it as related visual and workflow prior art, not proof that it is the code behind the separate cheetah-gait post. The site's reconstruction and fit checks are not validation of extinct-animal motion. No public source repo for the study was verified.
 
 ## Evaluate expensive simulation candidates
 
