@@ -21,6 +21,10 @@ A [CAD](modelling-cad.md) export can supply rigid geometry, and a [biological mo
 
 [Lystrosaurus in Motion](modelling-biology.md#creature-motion-study) is a useful production breakdown: it keeps the reference frames, tracking, mesh and final render inspectable instead of presenting one opaque clip.
 
+## From reference image to a mesh
+
+[Hunyuan 3D Pro v3.1 on fal](https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d/api) is a hosted image-to-mesh option for blocking out an asset. The API accepts a front-view image and optional additional views, and returns a GLB. It does not establish a usable rig or accurate motion. For an animated shot, inspect silhouette and topology first, then check deformation on one joint or pose before committing to the asset. API documentation reviewed; no generation test or adoption.
+
 ## Preserve post references offline
 
 Teamy Docs uses [mdBook 0.5.4's standard HTML renderer](https://github.com/rust-lang/mdBook/blob/v0.5.4/guide/src/format/configuration/renderers.md). The book already registers a local stylesheet in `[output.html].additional-css`. It has no custom theme, preprocessor, or widget script configured.
