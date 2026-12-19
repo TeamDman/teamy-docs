@@ -21,12 +21,10 @@ Both are references to evaluate, not a claim of adoption. Compare audible leakag
 
 [Magenta's historical NSynth instrument](https://magenta.withgoogle.com/nsynth-instrument/) interpolates learned representations of instrument sounds and decodes new timbres. Its interactive examples and grid are useful interface prior art; it is not the remembered demo. [Magenta RealTime](https://magenta.withgoogle.com/magenta-realtime) describes a separate model for exploring multi-instrumental audio and prompt mixtures.
 
-Two other examples match different parts of the remembered demo:
+Two examples illustrate different approaches:
 
-- [Synplant 2 and Genopatch](https://soniccharge.com/synplant) is the strongest visual lead. Genopatch searches for a synth patch that resembles an input sample; the [illustrated DNA Editor](https://cdn.soniccharge.com/public/Synplant%20User%20Guide.pdf?dl=20240830T095912#page=13) has a spiral overview and structured controls for the synthesizer. Its genes are patch controls, not arbitrary dimensions of a whole-song latent, and it is not stem separation.
+- [Synplant 2 and Genopatch](https://soniccharge.com/synplant) is likely the remembered project, though the exact saved post is unconfirmed. Genopatch searches for a synth patch that resembles an input sample; the [illustrated DNA Editor](https://cdn.soniccharge.com/public/Synplant%20User%20Guide.pdf?dl=20240830T095912#page=13) has a spiral overview and structured controls for the synthesizer. Its genes are patch controls, not arbitrary dimensions of a whole-song latent, and it is not stem separation. See the [maker's overview video](https://www.youtube.com/watch?v=BObkWlOKrH4), [June 2023 announcement](https://x.com/soniccharge/status/1671628931479265285), and a [third-party October 2023 demo](https://x.com/Hylen_JP/status/1712477436099883299) generating patches from a creature-call sample.
 - [Lyra's Latent Space Explorer](https://github.com/lyramakesmusic/latent-musicvis) · [demo post](https://x.com/_lyraaaa_/status/1993858890421727738) encodes audio with a Stable Audio VAE and projects its latents into a colored 3D view. It can resynthesize one song using another's latents as a codebook; its projection is not an editable DNA spiral.
-
-These are related examples, not verified identifications of the older post. The exact demo remains unidentified.
 
 A latent editor changes a representation and decodes or generates sound. A stem separator estimates components of a mixture. Audio fingerprinting instead identifies or matches audio; a fingerprint is not necessarily invertible or an editing interface. Test these as different jobs with source audio, reproducible controls, latency, reconstruction quality and rights recorded separately.
 
