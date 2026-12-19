@@ -58,6 +58,7 @@
     - [Prompt with local images](image-prompts.md)
     - [Evaluate image-generation models](image-generation.md)
     - [Use resident interactive inference](interactive-inference.md)
+    - [Transcribe and orchestrate live voice](live-voice.md)
     - [Adopt a model announcement](model-adoption.md)
     - [GPU-enabled inference](gpu-inference.md)
     - [Native multimodal embeddings](native-multimodal-embeddings.md)

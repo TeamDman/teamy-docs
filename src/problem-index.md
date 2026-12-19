@@ -123,6 +123,7 @@ For offline interface sounds and an isolated render worker, see [Generate offlin
 
 | What you want to do | Read this | Implementation references |
 | --- | --- | --- |
+| Transcribe microphone and playback, or coordinate live voice and interruption | [Transcribe and orchestrate live voice](live-voice.md) | Teamy Transcriber, CTMP notebook and supervised playback; demo details awaiting verification. |
 | OCR scanned PDFs or images on CPU, retain reading order or extract document layout | [Document processing and OCR](document-processing.md#indra-ocr) | Indra OCR implementation, model and discovery post; source-reviewed candidate with distinct code and weight licenses. |
 | Generate images, evaluate Iris-3B or reuse a pixel-space prior for depth/restoration | [Image-generation survey](image-generation.md) | No-VAE architecture, fine-tunes, runtime requirements and source/weight licensing. |
 | Reduce vector memory, compress a semantic-search index or find TurboQuant/MRL prior art | [Vector memory and search compression](native-multimodal-embeddings.md#vector-memory-and-search-compression-references) | Qdrant EmbeddingGemma 2 text-retrieval measurements; optional beta Edge Rust reference, no adoption. |
