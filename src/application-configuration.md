@@ -4,7 +4,7 @@ Use [TeamyStyle](teamystyle.md#configure-machines-through-the-cli) and start wit
 
 | Data | Owner and storage |
 | --- | --- |
-| Endpoint, selected device, executable path, and secret **reference** | Typed, versioned, per-user configuration in the resolved application home (`AppHome`). Use platform defaults and document app-specific overrides and precedence. |
+| Endpoint, selected device, executable path, and secret **reference** | Typed, [versioned](facet-json-versioning.md), per-user configuration in the resolved application home (`AppHome`). Use platform defaults and document app-specific overrides and precedence. |
 | Downloaded models, indexes, and derived artifacts | `CacheHome` only if they can be rebuilt. Clearing it must not erase configuration or user data. |
 | Runtime process locks, endpoint discovery records, and session state | The owning process, with appropriate local access controls. Keep transient records distinct from durable settings and validate them before reuse. |
 | A resolved password, token, or key | [Teamy Broker](https://github.com/TeamDman/teamy-broker/blob/7da31609432a8e7851904549db3c72f8f653a9da/README.md) supplies an approved lease to the consumer for the operation. Do not write secret bytes to a config file, cache, argument vector, shell history, log, crash attachment, or child environment. A reference can still reveal the account or item name; redact it from default output. |
