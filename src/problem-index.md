@@ -90,6 +90,8 @@ New Teamy CLI projects use Rust and [teamy-rust-cli](rust-cli-template.md). Exte
 
 ## Desktop applications
 
+For desktop automation, live observation and isolated agent experiments, compare [computer-use agents and drivers](computer-use.md).
+
 Want a faster screenshot hotkey or a Rust ShareX replacement? See [Plan a fast Rust screenshot workflow](sharex-replacement.md) for measurement, capture backends and reuse of Cursor Hero, WINC and Teamy Windows.
 
 | What you want to do | Read this | Implementation references |
