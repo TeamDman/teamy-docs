@@ -36,6 +36,7 @@
       - [Terminal and Windows foundation roadmap](terminal-foundation-roadmap.md)
       - [Async terminal work](async-terminal-ui.md)
   - [Desktop applications](desktop-applications.md)
+    - [Computer-use agents and drivers](computer-use.md)
     - [Choose a desktop UI framework](ui-frameworks.md)
     - [egui and eframe in Teamy projects](egui-eframe.md)
     - [Semantic CLI for desktop windows](desktop-window-cli.md)
