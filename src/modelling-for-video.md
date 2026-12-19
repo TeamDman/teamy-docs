@@ -2,7 +2,7 @@
 
 Choose what the audience needs to see before choosing how much to simulate. Keep scene state, animation time, camera and render/export as separate inputs. A useful first render is a two-second shot that resolves one idea: a fingertip reaching a key, or a gait shown beside its skeletal pose.
 
-[Make videos with code](making-videos.md) compares authoring and render pipelines. [teamy-storytelling](https://github.com/TeamDman/teamy-storytelling/blob/main/docs/environment.md) records the saved environment, provider smoke tests, and Motion Canvas reference checkout. Use that environment guide for actual rendering; this page is a design and reference index.
+[Make videos with code](making-videos.md) compares authoring and render pipelines and collects [editing craft](making-videos.md#edit-for-continuity-rhythm-and-sound). [Agentic video editors](agentic-video-editors.md) compares footage-editing and code-composition workflows. [teamy-storytelling](https://github.com/TeamDman/teamy-storytelling/blob/main/docs/environment.md) records the saved environment, provider smoke tests, and Motion Canvas reference checkout. Use that environment guide for actual rendering; this page is a design and reference index.
 
 A [CAD](modelling-cad.md) export can supply rigid geometry, and a [biological model](modelling-biology.md) can supply poses or simulation state. For garments, see [cloth simulation](cloth-simulation.md) and decide whether the shot needs a live solver or a baked sequence. Preserve those sources separately from the camera, narration and final video. For a reproducible shot, save source revision, scene inputs, timebase and camera before exporting frames.
 
