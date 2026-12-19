@@ -105,7 +105,7 @@ Want a faster screenshot hotkey or a Rust ShareX replacement? See [Plan a fast R
 | Evaluate incremental GPUI layout, retained rendering or a standalone GPUI fork | [GPUI Fast](ui-frameworks.md#gpui-fast) | Reuse unchanged layout and views; surveyed upstream design and performance claims, not adopted or benchmarked here. |
 | Plot Rust datasets, use Polars data or generate chart assets for reports | [Charting references](charts-and-diagrams.md) | Charton's declarative graphics and charts-rs's typed/JSON charts; source-reviewed candidates. |
 | Display Mermaid diagrams or fenced Mermaid Markdown inside egui | [egui-mermaid](charts-and-diagrams.md#egui-mermaid) | Native egui painting of a syntax subset; unsupported kinds and skipped directives need checking. |
-| Highlight code in rendered Markdown or anchor a review comment through wrapping | [Syntax highlighting](syntax-highlighting.md) | Arborium, SFM, GitHub Linguist, Discord, mdBook and Teamy Git. |
+| Compare syntax highlighting across editors and hosted viewers | [Syntax highlighting](syntax-highlighting.md) | GitHub, Discord, mdBook, SFM's two implementations, Arborium, and neural approaches. |
 | Compile text diagrams, technical figures or mdBook diagrams to SVG | [Lini](charts-and-diagrams.md#lini) | A separate diagram DSL with SVG/HTML output; graph-layout and text limitations. |
 | Load or extract the EXE icon without another `include_bytes!` embedding | [Executable icons and resources](executable-icons.md) | The template, tb and teamy-windows. |
 | Add a system tray icon to this app | [Windows system tray icons](system-tray.md) | Piing, tb and teamy-windows. |
