@@ -10,6 +10,21 @@ Agents should not need to steer the mouse to operate our own applications. The C
 | **Teamy Transcriber** | The local CTMP build exports typed capture and bridge operations. Its bridge request can ask Studio to show consent, but cannot arm sharing. The CLI and Studio can use a common typed settings and bridge contract. | Provider status is not the state of an arbitrary open Studio window. The inspected installed export did not show a general window list, capture, or command surface. Those remain parity gaps. |
 | **Super Factory Manager** | The installed [SFM](https://github.com/TeamDman/SuperFactoryManager) CLI exposes `sfm action list` and `sfm action invoke`, with `--instance-pid` and a start-scoped `--instance-id` to select a running Minecraft client. This is the same target-and-dispatch pattern even though the GUI is a game. | Installed help establishes the interface, not that arbitrary Minecraft windows or actions are available. This documentation pass did not launch Minecraft or invoke an action. See also [Minecraft client automation](minecraft-client-automation.md). |
 
+## Run logical operations without a window
+
+A window is a view of the application, not the owner of all its operations. Model the review, notebook, or capture session separately from the operating system window. The CLI should use the same domain operations directly or through an existing authorized state owner. It must not instantiate a GUI, synthesize clicks, or start a window just to apply an edit.
+
+| Operation | What it targets | With no window open |
+| --- | --- | --- |
+| Change an app preference; list changed files; save an anchored review draft | Application data or a saved review | Run headlessly against the named object, with the same validation and permissions as in the GUI. |
+| Select a document in a saved workspace; set a saved filter or tab | Logical session state | Run headlessly if the action concerns restorable state. The GUI reads that state when it opens. If a running session owns it, send the same typed operation to that owner or report a conflict rather than overwriting behind its back. |
+| Raise a particular window, get its on-screen bounds, or capture the pixels it actually displayed | A live window | Require an explicit live target; return a typed missing or stale target result rather than implicitly starting a window. |
+| Produce a preview image of a saved document or session | Model plus explicit render settings, such as size and theme | Offer headless rendering where useful. Label the artifact a render, not a screenshot of a live window; apply the same disclosure rules. |
+
+Do not overload an operation to silently switch between a saved and a live target. For example, `review session select-file` changes the saved review, while `window focus` asks the OS to activate an existing window. A headless command can still require a legitimate dependency or user approval. It does not need a window of its own and must not counterfeit an OS prompt or approval.
+
+**Teamy Git acceptance example.** With no Teamy Git window or GUI event loop running, open a pinned review, list its files, select one in the saved session, and save a local draft against a source byte range and blob. Start the GUI and verify the same file and anchor appear. Repeat the underlying action from the GUI and compare persisted results. Test concurrent edits and ensure stale revisions do not clobber the latest draft. Separately, prove live capture fails for a closed or stale window and does not open one.
+
 ## Design the window surface, not a click recorder
 
 - **Discover and target.** List the application's live windows or sessions under the caller's profile. Give them stable-for-the-session IDs distinct from PIDs; two windows may share a process, and a restarted process can reuse a PID. Return explicit ambiguity rather than guessing the foreground window. A third invocation of the same EXE can act purely as the client. Use typed IPC, such as [Vox](https://github.com/TeamDman/vox), if the live owner is another process.
