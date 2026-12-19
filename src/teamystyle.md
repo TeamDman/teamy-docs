@@ -33,6 +33,12 @@ example-tool plan validate --plan plan.json --output-format json
 
 Here the plan is an explicit artifact, and the action's parameters remain discoverable. These are design examples, not installed commands. See [Good CLI](good-cli.md) and [argument parsing](cli-parsing.md) for stream, hierarchy, help and input contracts. Test the exact help a binary supplies: the documented parser snapshot has a leaf-help limitation.
 
+## Configure machines through the CLI
+
+Portable builds **MUST NOT** embed machine paths, account-specific settings, credential references, or credential values. Resolve a typed, per-user `AppHome` for durable configuration and a separate disposable `CacheHome`. Use the [Teamy Rust CLI template](rust-cli-template.md) as the starting point. Provide discoverable CLI operations to set, inspect with redaction, validate, and clear settings; GUI controls use the same contract. Follow [application configuration](application-configuration.md) for overrides, migration, and reload behavior.
+
+For sensitive credentials, **use Teamy Broker** at the point of use. Persist a reference, never a resolved secret, and keep help, inspection, and offline validation free of credential requests. For background work and cross-process calls, start with the [daemon and IPC inventory](daemons-and-ipc.md): choose an owner and lifecycle, reuse the typed CLI operation contract, and test readiness, authorization, and restart separately.
+
 ## Separate arguments, requests and operations
 
 Code **MUST** preserve the CLI → typed request → operation boundary. CLI types describe invocation syntax. Requests describe domain intent. Operations validate intent against current state and produce typed results. A library operation must not depend on a CLI struct, acquire process stdout, or parse its own argument list.
