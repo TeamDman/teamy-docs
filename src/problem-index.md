@@ -82,6 +82,8 @@ New Teamy CLI projects use Rust and [teamy-rust-cli](rust-cli-template.md). Exte
 
 ## Browser frontends
 
+For browser agents, profile choices, screenshots and page capture, see [Control browsers and capture pages](browser-control.md).
+
 | What you want to do | Read this | References and status |
 | --- | --- | --- |
 | Build SVG drag-and-drop interactions from reachable model states | [Browser frontend references](ui-frameworks.md#browser-frontend-references) | Declarative Dragging and Dragology; design reviewed, demos available for evaluation; not adopted or integration-tested. |

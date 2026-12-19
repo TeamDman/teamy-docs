@@ -84,6 +84,7 @@
     - [Find an authored Stack Overflow answer](stackoverflow-prior-art.md)
   - [Review plans and retain decisions](plan-records.md)
   - [Evaluate agent harnesses and memory](agent-harnesses.md)
+    - [Control browsers and capture pages](browser-control.md)
     - [Sandbox and isolate coding agents](agent-sandboxing.md)
       - [Tripwire runaway deletes with Teamy Speedbump](teamy-speedbump.md)
     - [Locate work across execution environments](execution-environments.md)
