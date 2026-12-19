@@ -6,6 +6,8 @@
 
 - [TeamyStyle](teamystyle.md)
   - [Template decisions and enforcement](teamystyle-template-audit.md)
+  - [Configure an app without rebuilding](application-configuration.md)
+  - [Daemons and IPC in Teamy apps](daemons-and-ipc.md)
 
 # Planning
 
