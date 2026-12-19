@@ -12,7 +12,9 @@ The same CTMP document describes [supervised playback](https://github.com/AAFC-C
 
 ## Research lead: Gemma 4 demo
 
-[PIC's Gemma 4 12B demo](https://x.com/PIC_jpn/status/2134114222334456041) is a separate research lead. The exact author's description of ASR text and KV-cache behavior has not yet been verified here; do not infer the input path or claim proven full duplex from the clip. In particular, another post by the same author about a different E4B experiment is not evidence for this 12B demo.
+[PIC's Gemma 4 12B demo](https://x.com/PIC_jpn/status/2134114222334456041) is a separate research lead. The post itself was not accessible here, so its exact configuration still needs a firsthand check. The author's related [DuplexKit](https://github.com/pic-jpn/DuplexKit/blob/bcc8f54d0d9cb51a0e9267a41306d6e0e724d72a4/README.en.md) and [duplex.cpp](https://github.com/pic-jpn/duplex.cpp/blob/28f10718e7a5ac65b6df670083cffe86a361146d/README.en.md) documentation describe a `TEXT_ONLY` 12B configuration using external streaming ASR. As partial text changes, the shim finds the longest common token prefix, rolls back the divergent suffix in the KV cache and decodes the new tail. That is ASR text feeding the model, not evidence of native audio input in that configuration.
+
+The same projects document a distinct E4B audio-streaming path, where audio embeddings are appended to the cache, as well as turn-taking probes and separate [speech.cpp](https://github.com/nyosegawa/speech.cpp) / [Irodori-TTS](https://github.com/Aratako/Irodori-TTS) playback. These are author-described designs and claims; neither the clip nor this source review proves full-duplex behavior in Teamy's environment. DuplexKit uses duplex.cpp; the latter is a shim over llama.cpp and mtmd.
 
 [Google's Gemma 4 12B model card](https://huggingface.co/google/gemma-4-12B-it) separately documents native audio input and text output as model capabilities. That capability does not establish the implementation of this particular demonstration, its playback path, or integration into Transcriber or CTMP.
 
