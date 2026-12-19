@@ -51,6 +51,7 @@
     - [Terminal integration](terminal-integration.md)
   - [Machine learning and audio](machine-learning.md)
     - [Generate offline sound effects](sound-effects.md)
+    - [Separate and explore music](music-tools.md)
     - [Document processing and OCR](document-processing.md)
     - [Score supplied choices](finite-choice-models.md)
     - [Generate text locally](local-text-generation.md)

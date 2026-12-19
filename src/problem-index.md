@@ -119,7 +119,7 @@ Want a faster screenshot hotkey or a Rust ShareX replacement? See [Plan a fast R
 
 ## Machine learning and audio
 
-For offline interface sounds and an isolated render worker, see [Generate offline sound effects](sound-effects.md).
+For offline interface sounds and an isolated render worker, see [Generate offline sound effects](sound-effects.md). For separating a song into stems or exploring learned sound representations, see [Separate and explore music](music-tools.md).
 
 | What you want to do | Read this | Implementation references |
 | --- | --- | --- |
