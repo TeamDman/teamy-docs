@@ -122,6 +122,8 @@ The CLI **MUST** remain a usable primary route. A daemon is optional; when prese
 
 See [resident inference](resident-inference.md) for explicit daemon selection and its current boundaries. Cloud-Terrastodon's [public app integration](https://github.com/AAFC-Cloud/Cloud-Terrastodon/blob/eadf23c349c50a8a745df3e206536f4a53a419bb/crates/app/src/lib.rs) separates parse-only use from process startup. Its [terminal ownership](terminal-ownership.md) and [async work](async-terminal-ui.md) are specific implementation references, not mandatory dependencies or universal daemon designs.
 
+A desktop app **MUST** expose a discoverable semantic CLI for each app-owned GUI operation, using the same typed operation and permission checks. If an action targets a live window, provide commands to list and identify open windows, inspect state, capture a permitted screenshot, and dispatch to an explicit target. Follow [semantic desktop CLI](desktop-window-cli.md); an IPC command does not bypass consent or turn a user-only action into agent permission.
+
 ## Own output and preserve useful evidence
 
 Operations **MUST** return typed domain results. Human and machine formats render the same result. The CLI owns stdout; reusable renderers receive a checked writer. Diagnostics and progress use structured `tracing` events with meaningful operation, phase and outcome fields. **MUST NOT** hide failures behind success logs or contaminate JSON stdout with progress.
