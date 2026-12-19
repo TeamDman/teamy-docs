@@ -11,7 +11,7 @@ Use [TeamyStyle](teamystyle.md#configure-machines-through-the-cli) and start wit
 
 ## Give setup a typed CLI
 
-Offer discoverable operations to set and clear individual values, show the effective configuration and its origin with sensitive fields redacted, and validate without doing work. Let GUI settings use the same types and save path rather than a second configuration store. Use scoped changes, atomic writes, and explicit migration; invalid config should produce actionable errors, not a silent fallback to the current directory. A documented one-run CLI override can be useful, but it must not silently persist.
+Offer discoverable operations to set and clear individual values, show the effective configuration and its origin with sensitive fields redacted, and validate without doing work. Let GUI settings use the same types and save path rather than a second configuration store. For JSON configuration, follow [Version JSON documents with Facet](facet-json-versioning.md) for schema tags and migrations. Use scoped changes, atomic writes, and explicit migration; invalid config should produce actionable errors, not a silent fallback to the current directory. A documented one-run CLI override can be useful, but it must not silently persist.
 
 The following commands are hypothetical. A real app can use domain-specific names and should generate help from its typed Figue schema.
 
