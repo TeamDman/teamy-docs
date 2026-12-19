@@ -44,6 +44,7 @@
     - [Diagnose window transparency on Windows](windows-window-transparency.md)
     - [Screen capture and window observations](screen-capture.md)
       - [Plan a fast Rust screenshot workflow](sharex-replacement.md)
+      - [What Cursor Hero learned about Windows UI Automation](cursor-hero-uia.md)
     - [Terminal integration](terminal-integration.md)
   - [Machine learning and audio](machine-learning.md)
     - [Generate offline sound effects](sound-effects.md)
