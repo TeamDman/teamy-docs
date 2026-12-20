@@ -1,12 +1,14 @@
 # Teamy Docs
 
+[Source on GitHub](https://github.com/TeamDman/teamy-docs)
+
 A field guide to building tools, testing ideas, and finding the code behind them. Start with [Find a solution](problem-index.md) if you know what you want to do but don't know which project already does it.
 
 ## Start with what you're trying to do
 
 - **Build a Rust tool.** [Start a Rust project](rust-cli-template.md), then work through [command-line design](good-cli.md), [logging](logging.md), [typed output](output-shape.md), and [cancellation](cancellation.md).
 - **Build something people can see or use.** Compare [desktop UI frameworks](ui-frameworks.md), work on [screen capture](screen-capture.md), or [make videos with code](making-videos.md).
-- **Put a model or agent to work.** Explore [local models and audio](machine-learning.md), [agent harnesses](agent-harnesses.md), and [how to delegate only the authority an action needs](delegated-authority.md).
+- **Put a model or agent to work.** Explore [local models and audio](machine-learning.md), [LLM training and pretraining](llm-training.md), [agent harnesses](agent-harnesses.md), and [how to delegate only the authority an action needs](delegated-authority.md).
 - **Work with infrastructure or files.** Browse [cloud infrastructure and IaC](cloud-infrastructure.md), [source and file organization](source-and-files.md), or [how to read takeout archives](takeout-archives.md).
 - **Work on a game or mod.** Start with [Playing games](playing-games.md) or go straight to [automating a Minecraft development client](minecraft-client-automation.md).
 

@@ -51,6 +51,7 @@
       - [Plan a fast Rust screenshot workflow](sharex-replacement.md)
     - [Terminal integration](terminal-integration.md)
   - [Machine learning and audio](machine-learning.md)
+    - [Survey LLM training and pretraining](llm-training.md)
     - [Generate offline sound effects](sound-effects.md)
     - [Separate and explore music](music-tools.md)
     - [Document processing and OCR](document-processing.md)

@@ -130,6 +130,7 @@ For offline interface sounds and an isolated render worker, see [Generate offlin
 | --- | --- | --- |
 | Transcribe microphone and playback, or coordinate live voice and interruption | [Transcribe and orchestrate live voice](live-voice.md) | Teamy Transcriber, CTMP notebook, supervised playback and PIC's ASR-to-cache demo. |
 | OCR scanned PDFs or images on CPU, retain reading order or extract document layout | [Document processing and OCR](document-processing.md#indra-ocr) | Indra OCR implementation, model and discovery post; source-reviewed candidate with distinct code and weight licenses. |
+| Pretrain an LLM, fine-tune with LoRA, or compare trainers, data and checkpoints | [LLM training and pretraining survey](llm-training.md) | Public repositories, papers and experiment notes; start with an inspectable baseline. |
 | Generate images, evaluate Iris-3B or reuse a pixel-space prior for depth/restoration | [Image-generation survey](image-generation.md) | No-VAE architecture, fine-tunes, runtime requirements and source/weight licensing. |
 | Reduce vector memory, compress a semantic-search index or find TurboQuant/MRL prior art | [Vector memory and search compression](native-multimodal-embeddings.md#vector-memory-and-search-compression-references) | Qdrant EmbeddingGemma 2 text-retrieval measurements; optional beta Edge Rust reference, no adoption. |
 | Turn a timeline model announcement into a local Rust tool | [Model adoption workflow](model-adoption.md) | Evidence manifests, typed contracts, reference fixtures and resident speech runtimes. |
