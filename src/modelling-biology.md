@@ -25,6 +25,15 @@ Read [Who gets to move the hand?](typed-skeletons-and-partial-borrows.md) for th
 <p>Code: <a href="https://github.com/azakhary/humanoit">Humanoit editor</a> · <a href="https://github.com/zhojyu/nedo">NeDO solver</a> · <a href="cloth-simulation.html#posts-and-related-code">cloth source map</a>.</p>
 </article>
 
+<article class="post-reference" aria-label="SAM 3D Body dance reconstruction reference">
+<p class="post-reference-byline"><a class="post-reference-avatar" href="https://x.com/hiwise_aigc" aria-label="启明破晓 on X">HI</a> <a href="https://x.com/hiwise_aigc"><strong>启明破晓</strong> @hiwise_aigc</a></p>
+<p><strong>From dance footage to an animated human mesh</strong> · <time datetime="2026-12-19">2026-12-19</time></p>
+<p>The demo compares the source video, a capsule puppet driven by 133 pose keypoints, and a full-body mesh brought into Blender as a PC2 vertex cache. Use it to compare what a keypoint rig and a reconstructed surface preserve, especially in fingers and torso twists. The author reports running the workflow locally on an 8 GB RTX 5060; that result was not reproduced here. A vertex cache stores animated geometry, not an editable Blender armature.</p>
+<p class="post-reference-stages">TRACK <span aria-hidden="true">→</span> RECONSTRUCT <span aria-hidden="true">→</span> RENDER</p>
+<p><a href="https://x.com/hiwise_aigc/status/2134214393319539167">View original post and comparison on X</a></p>
+<p>Upstream code: <a href="https://github.com/facebookresearch/sam-3d-body">SAM 3D Body</a> (mesh recovery), <a href="https://github.com/facebookresearch/MHR">Momentum Human Rig</a> (body model), and <a href="https://github.com/Tau-J/rtmlib">rtmlib</a> (keypoint extraction for the capsule version). No separate public repo for the author's Blender and PC2 pipeline was verified.</p>
+</article>
+
 <article class="post-reference" aria-label="Articulated figure in motion reference">
 <p class="post-reference-byline"><a class="post-reference-avatar" href="https://x.com/JunjunAi123" aria-label="AIGC左君 on X">JU</a> <a href="https://x.com/JunjunAi123"><strong>AIGC左君</strong> @JunjunAi123</a></p>
 <p><strong>Articulated figure in motion</strong> · <time datetime="2026-12-14">2026-12-14</time></p>
