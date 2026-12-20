@@ -158,6 +158,8 @@ For offline interface sounds and an isolated render worker, see [Generate offlin
 
 | What you want to do | Read this | External references |
 | --- | --- | --- |
+| Study pacing, match cuts or sound transitions for a video | [Editing craft and references](making-videos.md#edit-for-continuity-rhythm-and-sound) | Offline notes, linked examples and the visual-storytelling skill; references not independently watched. |
+| Compare agent-assisted video editors, scripted timelines or scene renderers | [Agentic video editors](agentic-video-editors.md) | Scarlet, video-use, HyperFrames, vork, Blick and adjacent references; source-reviewed only. |
 | Make videos with code, reuse React video layouts or animate data | [Make videos with code](making-videos.md) | Remotion; special licensing terms, not an adopted dependency. |
 | Create explanatory vector motion graphics or synchronize animation with narration | [Compare animation references](making-videos.md) | Motion Canvas TypeScript animation. |
 | Author Rust motion graphics, animate code diffs or present a scene interactively | [Psychopomp](making-videos.md#psychopomp) | Rust scene plans and wgpu rendering; early prototype, upstream tested on macOS/Metal and not locally executed here. |

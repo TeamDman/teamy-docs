@@ -81,6 +81,7 @@
   - [Modelling with CAD](modelling-cad.md)
   - [Modelling for video](modelling-for-video.md)
     - [Make videos with code](making-videos.md)
+    - [Compare agentic video editors](agentic-video-editors.md)
   - [Compare private meshes and public tunnels](networking-survey.md)
   - [Cloud infrastructure and IaC](cloud-infrastructure.md)
   - [Curate prior art](curating-prior-art.md)
