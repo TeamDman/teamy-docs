@@ -34,6 +34,16 @@ Read [Who gets to move the hand?](typed-skeletons-and-partial-borrows.md) for th
 <p>Upstream code: <a href="https://github.com/facebookresearch/sam-3d-body">SAM 3D Body</a> (mesh recovery), <a href="https://github.com/facebookresearch/MHR">Momentum Human Rig</a> (body model), and <a href="https://github.com/Tau-J/rtmlib">rtmlib</a> (keypoint extraction for the capsule version). No separate public repo for the author's Blender and PC2 pipeline was verified.</p>
 </article>
 
+<article class="post-reference" aria-label="Kimodo text-to-motion reference">
+<p class="post-reference-byline"><a class="post-reference-avatar" href="https://x.com/Stefan_3D_AI" aria-label="Stefan on X">ST</a> <a href="https://x.com/Stefan_3D_AI"><strong>Stefan</strong> @Stefan_3D_AI</a></p>
+<p><strong>Kimodo with a smaller text encoder</strong> · <time datetime="2026-12-20">2026-12-20</time></p>
+<p>The community adapter replaces the Llama 3 8B text encoder with Qwen3-Embedding-0.6B and a 67 MB adapter while keeping NVIDIA’s Kimodo motion model frozen. Its tools generate a reusable motion clip and retarget it onto an already-rigged GLB. This is prior art for generating character animation, not for recovering anatomy, rigging a mesh, or simulating biomechanics.</p>
+<p class="post-reference-stages">PROMPT <span aria-hidden="true">→</span> GENERATE MOTION <span aria-hidden="true">→</span> RETARGET</p>
+<p>The adapter repository reports about 2.43 GB of VRAM for the encoder and motion model at its default precision, and 0.85 GB with both quantized to 4-bit. Those are author-reported figures, not a reproduced benchmark or a memory budget for the full animation pipeline.</p>
+<p><a href="https://x.com/Stefan_3D_AI/status/2134698401338098055">View the original post and demo on X</a></p>
+<p>Code: <a href="https://github.com/ubaada/kimodo-qwen-adapter">Qwen adapter, benchmarks, and GLB retargeting</a> · <a href="https://github.com/nv-tlabs/kimodo">upstream NVIDIA Kimodo</a>.</p>
+</article>
+
 <article class="post-reference" aria-label="Articulated figure in motion reference">
 <p class="post-reference-byline"><a class="post-reference-avatar" href="https://x.com/JunjunAi123" aria-label="AIGC左君 on X">JU</a> <a href="https://x.com/JunjunAi123"><strong>AIGC左君</strong> @JunjunAi123</a></p>
 <p><strong>Articulated figure in motion</strong> · <time datetime="2026-12-14">2026-12-14</time></p>
