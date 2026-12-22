@@ -16,6 +16,16 @@ Read [Who gets to move the hand?](typed-skeletons-and-partial-borrows.md) for th
 
 ## Anatomy and motion references
 
+<article class="post-reference" aria-label="GNM Body parametric human model reference">
+<p class="post-reference-byline"><a class="post-reference-avatar" href="https://x.com/soyposmoderno" aria-label="Iker J. de los Mozos on X">IM</a> <a href="https://x.com/soyposmoderno"><strong>Iker J. de los Mozos</strong> @soyposmoderno</a></p>
+<p><strong>GNM Body: a generative anthropometric model of the human body</strong> · <time datetime="2026-12-21">2026-12-21</time></p>
+<p>Google's GNM Body preview combines a unified mesh of the body, head and hands with separate skeletal proportions, soft-tissue identity, facial expression and articulated pose. The announcement highlights 61 skeletal parameters and 100 body-shape modes; the <a href="https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/shape/README_BODY.md">model specification</a> describes 352 total identity dimensions (including face, teeth, hands and eyes), 383 facial-expression dimensions, 64 control joints and an 88-joint deformation rig with procedural twist helpers and skin weights. GNM Head expression coefficients transfer directly; standalone Head identity coefficients do not.</p>
+<p class="post-reference-stages">SHAPE <span aria-hidden="true">→</span> ARTICULATE <span aria-hidden="true">→</span> DEFORM</p>
+<p>Use it as a reference for separating a typed skeleton from shape parameters and deformation. The preview is a differentiable parametric geometry model, not a muscle or physics simulation. It omits trained pose correctives, so extreme bends may still lose volume or self-intersect. The project documents NumPy, JAX, PyTorch and TensorFlow backends under Apache 2.0; no local run or Bevy integration has been verified here.</p>
+<p><a href="https://x.com/soyposmoderno/status/2135144685878624365">View the original announcement on X</a> · <a href="https://google.github.io/GNM/body/">project page and demos</a>.</p>
+<p>Code: <a href="https://github.com/google/GNM">Google GNM ecosystem</a> · <a href="https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/shape/README_BODY.md">pinned Body guide</a>.</p>
+</article>
+
 <article class="post-reference" aria-label="Humanoit reference">
 <p class="post-reference-byline"><a class="post-reference-avatar" href="https://x.com/azakhary" aria-label="Avetis Zakharyan on X">AZ</a> <a href="https://x.com/azakhary"><strong>Avetis Zakharyan</strong> @azakhary</a></p>
 <p><strong>Humanoit</strong> · <time datetime="2026-12-16">2026-12-16</time></p>
