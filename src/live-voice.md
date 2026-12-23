@@ -21,3 +21,17 @@ The same projects document a distinct E4B audio-streaming path, where audio embe
 ## Qualify the entire path
 
 Measure capture-to-final-text, turn-end detection, first audible reply, barge-in to silence, and the final playback boundary separately. Test overlapping speech, short acknowledgements, noise, echo, cancellation and recovery. Record model, backend and device, and distinguish speculative partial text from finalized utterances. See [resident inference](resident-inference.md) for process ownership and [model adoption](model-adoption.md) for reproducible qualification.
+## What actually streams into a KV cache?
+
+A transformer KV cache holds the attention keys and values computed for earlier token positions. Reusing an unchanged prefix avoids recomputing its attention projections on every generation step. It is distinct from keeping model weights resident, streaming the output tokens, and recording a durable conversation. A revised ASR hypothesis is not an append-only history: its old suffix cannot simply be kept as though the revised words had always been there. [PIC's original Gemma 4 12B demo announcement (X)](https://x.com/PIC_jpn/status/2134114222334456041) prompted this investigation. PIC's [duplex.cpp](https://github.com/pic-jpn/duplex.cpp/blob/28f10718e7a5ac65b6df670083cffe86a361146d/README.en.md) is a concrete example of reconciling revised input with a retained prefix, while the speech layer still decides when to play or stop audio.
+
+[Duplex-Qwen3-4B (17 December 2026)](https://arxiv.org/abs/2612.28729v1) is a different approach: a trained two-channel token model with a nominal 80 ms frame clock, a separate output timing head, and word or silence predictions. The [model card and weights](https://huggingface.co/aradhye/duplex-qwen3-4b) describe a conversational core, not an integrated microphone-to-speaker product; the released model lacks the upstream streaming recognizer and downstream audio synthesizer. Its clock is not a measured end-to-end latency. Treat it as a research candidate, not a drop-in Ollama chat model.
+
+| Mechanism | What it changes | What it does not establish |
+| --- | --- | --- |
+| Resident ASR, LLM, TTS | Removes repeated model loading | Incremental input or natural interruption |
+| Streaming text output | Lets a consumer receive words before the response finishes | Simultaneous input, output or speech |
+| Incremental input and retained KV prefix | Begins model processing as speech hypotheses arrive | Whether the model should speak, or whether a revised hypothesis invalidates a proposed action |
+| Duplex-trained token or audio model | Learns turn-taking and overlap as part of the model interface | Permission to act, cancellation of an already executed operation, or guaranteed audio playback timing |
+
+For a combined desktop and voice experience, keep model inference, visual observations and the playback timeline independently inspectable. See [computer-use agents](computer-use.md#driver-latency-is-not-model-latency) and [typed interaction composition](agent-harnesses.md#compose-interactive-workflows-with-typed-notebooks).

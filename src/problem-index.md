@@ -129,6 +129,7 @@ For offline interface sounds and an isolated render worker, see [Generate offlin
 | What you want to do | Read this | Implementation references |
 | --- | --- | --- |
 | Transcribe microphone and playback, or coordinate live voice and interruption | [Transcribe and orchestrate live voice](live-voice.md) | Teamy Transcriber, CTMP notebook, supervised playback and PIC's ASR-to-cache demo. |
+| Stream ASR hypotheses into a KV cache, combine voice with screen observations, or compose interactive notebook jobs | [Live voice streaming](live-voice.md#what-actually-streams-into-a-kv-cache) · [Typed notebooks](agent-harnesses.md#compose-interactive-workflows-with-typed-notebooks) | PIC, Duplex-Qwen3-4B, Cua Driver, and CTMP; distinguish speculative computation, committed effects and playback. |
 | OCR scanned PDFs or images on CPU, retain reading order or extract document layout | [Document processing and OCR](document-processing.md#indra-ocr) | Indra OCR implementation, model and discovery post; source-reviewed candidate with distinct code and weight licenses. |
 | Pretrain an LLM, fine-tune with LoRA, or compare trainers, data and checkpoints | [LLM training and pretraining survey](llm-training.md) | Public repositories, papers and experiment notes; start with an inspectable baseline. |
 | Generate images, evaluate Iris-3B or reuse a pixel-space prior for depth/restoration | [Image-generation survey](image-generation.md) | No-VAE architecture, fine-tunes, runtime requirements and source/weight licensing. |
