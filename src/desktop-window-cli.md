@@ -37,6 +37,23 @@ Choose the smallest test surface that answers the question:
 
 Make the test boundary explicit: suppress or replace clipboard access, focus requests, tray icons and other OS-facing effects in virtual tests; use synthetic data and a separate app home so tests cannot modify a real session. Verify native side effects in their own opt-in tests, not by silently falling back to a visible window. Rust's [test runner documentation](https://doc.rust-lang.org/book/ch11-02-running-tests.html) explains ignored tests and test-thread limits. Bound worker count, repaint rate, duration, memory and output; lightweight does not mean free. While someone is gaming, defer heavy builds and GPU or native-window runs, and coordinate any visible tests for an agreed quiet time.
 
+## Observe actual window placement
+
+A process can remain healthy while its main window is minimized, hidden, offscreen, or not rendering. Presence in a taskbar or tray and a successful restore request are not evidence that a window is usable. An overlay may remain functional independently of the main Studio window.
+
+Window discovery and read-only inspection SHOULD report, for each live target:
+
+- Stable session-scoped window identity, OS handle where applicable, owning PID and title/role. PID and HWND alone are not durable identity.
+- Actual, normal/restored and (if available) client-area bounds, with the coordinate space and units specified. On Windows, distinguish screen coordinates from workspace placement coordinates and account for mixed DPI, multiple monitors and negative origins.
+- Visibility, minimized/maximized state, whether the actual bounds intersect an attached display, and whether the window is ready to render. Keep unknown or unsupported values explicit rather than substituting zero.
+- Observation time and source, so clients can distinguish an instantaneous readback from a later screenshot or a verified frame.
+
+A command that shows, restores, focuses, hides or moves a window MUST distinguish finding the target, requesting the effect, and observing the resulting state. Return the relevant before/after observations, alongside any error or unknown result; do not name an action receipt "success" just because the OS accepted the request. A screenshot remains a separate permitted action. Test fully offscreen and minimized windows, mixed-DPI monitor transitions, and restoring the same target across an update; do not routinely reposition a valid window.
+
+When updating a GUI application, record whether the installer actually closed its own Studio window. Reopen that window only after installation and runtime verification succeed; do not restart unrelated CLI jobs or silently arm sensitive capture/sharing. Verify the reopened application's actual placement and provide an actionable warning if no usable window appeared. Preserve valid user-selected placements, and recover an entirely offscreen window onto a display's work area rather than relying on focus to make it visible.
+
+Teamy Transcriber, Teamy Git and Cloud Terrastodon are useful places to apply this contract. The common lesson is about native window status, not a claim that every current implementation already provides all these fields. See [egui and eframe](egui-eframe.md) for UI tests, and [screen capture](screen-capture.md) for the distinction between semantic observations and pixels.
+
 ## Design the window surface, not a click recorder
 
 - **Discover and target.** List the application's live windows or sessions under the caller's profile. Give them stable-for-the-session IDs distinct from PIDs; two windows may share a process, and a restarted process can reuse a PID. Return explicit ambiguity rather than guessing the foreground window. A third invocation of the same EXE can act purely as the client. Use typed IPC, such as [Vox](https://github.com/TeamDman/vox), if the live owner is another process.
