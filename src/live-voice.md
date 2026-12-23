@@ -43,4 +43,6 @@ A transformer KV cache holds the attention keys and values computed for earlier 
 | Incremental input and retained KV prefix | Begins model processing as speech hypotheses arrive | Whether the model should speak, or whether a revised hypothesis invalidates a proposed action |
 | Duplex-trained token or audio model | Learns turn-taking and overlap as part of the model interface | Permission to act, cancellation of an already executed operation, or guaranteed audio playback timing |
 
+The [Kinglet case study](computer-use.md#kinglet-learning-when-to-act-on-partial-speech) describes another approach to partial speech: a local decision system that learns when to wait or defer, separate from recognition and playback. It is not a demonstrated KV-cache streaming mechanism.
+
 For a combined desktop and voice experience, keep model inference, visual observations and the playback timeline independently inspectable. See [computer-use agents](computer-use.md#driver-latency-is-not-model-latency) and [typed interaction composition](agent-harnesses.md#compose-interactive-workflows-with-typed-notebooks).
