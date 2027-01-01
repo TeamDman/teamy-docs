@@ -72,6 +72,13 @@ Read [Who gets to move the hand?](typed-skeletons-and-partial-borrows.md) for th
 <p>See the <a href="https://x.com/shinboson/status/2097054377026424980">earlier cheetah progress post</a> quoted in the announcement. No public implementation repo verified for the gait demo.</p>
 </article>
 
+<article class="post-reference" aria-label="Rabbit motion reference">
+<p class="post-reference-byline"><a class="post-reference-avatar" href="https://x.com/DailyRabbitFeed" aria-label="DailyRabbitFeed on X">DR</a> <a href="https://x.com/DailyRabbitFeed">@DailyRabbitFeed</a></p>
+<p><strong>Rabbit motion study</strong> · Candidate reference</p>
+<p>When reviewing the <a href="https://x.com/DailyRabbitFeed/status/2138971877619925477">original post on X</a>, check whether the paws and spine are visible together. If so, compare the timing of hind paw contact with the bend of the back.</p>
+<p>The post and replies remain unverified. No public source repository was confirmed.</p>
+</article>
+
 See [Cloth simulation](cloth-simulation.md) for garments and solver comparisons. See [Making Mira](modelling-for-video.md#reference-demos) for documenting iterative character work, [CAD](modelling-cad.md) for rigid parts and fit, and [the video chapter](modelling-for-video.md) for separating simulation from presentation.
 
 ## Creature motion study
